@@ -179,13 +179,13 @@ STYLE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#180303">
+<meta name="theme-color" content="#0c0318">
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#180303;
+ background:#0c0318;
  color:white;
 }
 header{
@@ -193,13 +193,13 @@ header{
  display:flex;
  justify-content:space-between;
  align-items:center;
- background:#290606;
- border-bottom:1px solid #b98a28;
+ background:#140629;
+ border-bottom:1px solid #6328b9;
 }
 .logo{
  font-size:27px;
  font-weight:900;
- color:#ffcf55;
+ color:#9b55ff;
 }
 .logo span{color:white}
 nav a{
@@ -210,69 +210,69 @@ nav a{
 }
 .hero{
  padding:85px 7%;
- background:linear-gradient(120deg,#360606,#970d12,#270303);
+ background:linear-gradient(120deg,#1a0636,#460d97,#120327);
  text-align:center;
 }
 .hero h1{
  font-size:clamp(40px,8vw,75px);
- color:#ffcf55;
+ color:#9b55ff;
  margin:10px 0;
 }
-.hero p{font-size:18px;color:#ffe7b0}
+.hero p{font-size:18px;color:#d0b0ff}
 .btn{
  display:inline-block;
  padding:15px 28px;
  border-radius:30px;
- background:linear-gradient(90deg,#e4a923,#ffdf79);
- color:#310606;
+ background:linear-gradient(90deg,#7223e4,#b079ff);
+ color:#180631;
  text-decoration:none;
  font-weight:900;
  border:none;
  cursor:pointer;
 }
 section{padding:45px 7%}
-.title{text-align:center;color:#ffd05b;font-size:32px}
+.title{text-align:center;color:#9e5bff;font-size:32px}
 .plans{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
  gap:22px;
 }
 .card{
- background:linear-gradient(145deg,#390909,#160303);
- border:1px solid #c99b37;
+ background:linear-gradient(145deg,#1d0939,#0b0316);
+ border:1px solid #7337c9;
  border-radius:18px;
  padding:27px;
  text-align:center;
  box-shadow:0 8px 30px #0008;
 }
-.card h2{color:#ffcf55}
+.card h2{color:#9b55ff}
 .price{font-size:38px;font-weight:900}
-.gold{color:#ffcf55}
+.gold{color:#9b55ff}
 footer{
  padding:30px;
  text-align:center;
- background:#290606;
- color:#d8b66b;
+ background:#140629;
+ color:#986bd8;
 }
 .formbox{
  max-width:440px;
  margin:55px auto;
  padding:30px;
- background:#310808;
- border:1px solid #d4a63c;
+ background:#190831;
+ border:1px solid #7a3cd4;
  border-radius:18px;
 }
 input{
  width:100%;
  padding:15px;
  margin:10px 0;
- background:#190404;
- border:1px solid #986e27;
+ background:#0d0419;
+ border:1px solid #552798;
  border-radius:8px;
  color:white;
 }
 button{width:100%}
-a{color:#ffcf55}
+a{color:#9b55ff}
 @media(max-width:600px){
  header{padding:18px;flex-wrap:wrap;gap:15px}
  nav a{margin-left:8px;font-size:13px}
@@ -551,50 +551,50 @@ def home():
     return render_template_string(STYLE + """
     <style>
     .apex-nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .apex-nav .brand{font-size:27px;font-weight:900;color:#ffd45e}
+    .apex-nav .brand{font-size:27px;font-weight:900;color:#a05eff}
     .apex-nav .brand span{color:white}
     .nav-actions{display:flex;gap:12px;align-items:center}
     .nav-actions a{padding:12px 20px;border-radius:25px;text-decoration:none}
-    .nav-login{border:1px solid #e9bb50;color:#ffe2a0}
-    .nav-register{background:linear-gradient(90deg,#d99a20,#ffe18a);color:#350707}
-    .hero-main{padding:85px 6%;text-align:center;background:radial-gradient(ellipse at top,#a61919,#520707 60%,#210303)}
-    .hero-tag{display:inline-block;border:1px solid #e5b84b;color:#ffe08b;padding:10px 20px;border-radius:30px;font-size:13px;letter-spacing:2px}
-    .hero-main h1{font-size:clamp(38px,7vw,76px);line-height:1.12;color:#ffdc79;margin:25px auto;max-width:900px}
+    .nav-login{border:1px solid #8f50e9;color:#c7a0ff}
+    .nav-register{background:linear-gradient(90deg,#6c20d9,#ba8aff);color:#1a0735}
+    .hero-main{padding:85px 6%;text-align:center;background:radial-gradient(ellipse at top,#5319a6,#260752 60%,#0f0321)}
+    .hero-tag{display:inline-block;border:1px solid #8a4be5;color:#bb8bff;padding:10px 20px;border-radius:30px;font-size:13px;letter-spacing:2px}
+    .hero-main h1{font-size:clamp(38px,7vw,76px);line-height:1.12;color:#b079ff;margin:25px auto;max-width:900px}
     .hero-main h1 span{color:white}
-    .hero-description{max-width:700px;margin:0 auto;color:#f4d8c0;font-size:18px;line-height:1.9}
+    .hero-description{max-width:700px;margin:0 auto;color:#d5c0f4;font-size:18px;line-height:1.9}
     .hero-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:32px}
     .hero-buttons a{padding:16px 27px;border-radius:30px;text-decoration:none;font-weight:bold}
-    .primary-gold{background:linear-gradient(110deg,#d99b20,#ffe68e);color:#310505}
-    .secondary-red{border:1px solid #f4ce72;color:#ffe2a0}
+    .primary-gold{background:linear-gradient(110deg,#6c20d9,#bc8eff);color:#170531}
+    .secondary-red{border:1px solid #a772f4;color:#c7a0ff}
     .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:1000px;margin:-25px auto 0;position:relative;padding:0 20px}
-    .trust-item{background:#300808;border:1px solid #946d2c;border-radius:14px;padding:23px 12px;text-align:center}
-    .trust-item strong{display:block;color:#ffda73;font-size:22px;margin-bottom:7px}
-    .trust-item span{font-size:13px;color:#e5c9a7}
+    .trust-item{background:#180830;border:1px solid #572c94;border-radius:14px;padding:23px 12px;text-align:center}
+    .trust-item strong{display:block;color:#ac73ff;font-size:22px;margin-bottom:7px}
+    .trust-item span{font-size:13px;color:#c0a7e5}
     .content-section{padding:65px 6%;max-width:1200px;margin:auto}
-    .section-heading{text-align:center;color:#ffda73;font-size:34px;margin-bottom:12px}
-    .section-sub{text-align:center;color:#d6bca7;line-height:1.8;max-width:700px;margin:0 auto 35px}
+    .section-heading{text-align:center;color:#ac73ff;font-size:34px;margin-bottom:12px}
+    .section-sub{text-align:center;color:#baa7d6;line-height:1.8;max-width:700px;margin:0 auto 35px}
     .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-    .feature-box{background:linear-gradient(145deg,#3d0a0a,#1e0303);border:1px solid #8c6429;border-radius:16px;padding:25px}
+    .feature-box{background:linear-gradient(145deg,#1f0a3d,#0e031e);border:1px solid #52298c;border-radius:16px;padding:25px}
     .feature-icon{font-size:30px}
-    .feature-box h3{color:#ffdb77}
-    .feature-box p{color:#d9c4b0;line-height:1.8;font-size:14px}
+    .feature-box h3{color:#af77ff}
+    .feature-box p{color:#c1b0d9;line-height:1.8;font-size:14px}
     .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-    .plan-box{background:linear-gradient(145deg,#480b0b,#210303);border:1px solid #d2a33d;border-radius:20px;padding:30px;text-align:center}
-    .plan-box h3{color:#ffdc75;font-size:24px}
+    .plan-box{background:linear-gradient(145deg,#240b48,#0f0321);border:1px solid #7a3dd2;border-radius:20px;padding:30px;text-align:center}
+    .plan-box h3{color:#ae75ff;font-size:24px}
     .plan-price{font-size:clamp(30px,5vw,43px);font-weight:900;color:white;margin:15px 0}
-    .plan-box p{color:#e2c7aa;line-height:1.8}
-    .plan-box a{display:inline-block;margin-top:12px;padding:14px 24px;border-radius:25px;background:linear-gradient(90deg,#d99a20,#ffe18a);color:#300505;text-decoration:none;font-weight:bold}
-    .notice{background:#2d0909;border-left:4px solid #d7a43a;padding:18px;color:#e4c9aa;line-height:1.8;margin-top:25px;font-size:13px}
-    .final-cta{text-align:center;padding:55px 20px;background:linear-gradient(120deg,#650909,#a91c1c,#390606)}
-    .final-cta h2{color:#ffdb75;font-size:32px}
-    .final-cta p{color:#f3d8c0;line-height:1.8}
-    .final-cta a{display:inline-block;margin-top:15px;padding:15px 30px;border-radius:30px;background:#ffdc75;color:#300505;text-decoration:none;font-weight:bold}
+    .plan-box p{color:#c1aae2;line-height:1.8}
+    .plan-box a{display:inline-block;margin-top:12px;padding:14px 24px;border-radius:25px;background:linear-gradient(90deg,#6c20d9,#ba8aff);color:#170530;text-decoration:none;font-weight:bold}
+    .notice{background:#18092d;border-left:4px solid #7a3ad7;padding:18px;color:#c2aae4;line-height:1.8;margin-top:25px;font-size:13px}
+    .final-cta{text-align:center;padding:55px 20px;background:linear-gradient(120deg,#2f0965,#561ca9,#1b0639)}
+    .final-cta h2{color:#ae75ff;font-size:32px}
+    .final-cta p{color:#d5c0f3;line-height:1.8}
+    .final-cta a{display:inline-block;margin-top:15px;padding:15px 30px;border-radius:30px;background:#ae75ff;color:#170530;text-decoration:none;font-weight:bold}
     
     .welcome-investment-section {
       position:relative;
       overflow:hidden;
       padding:55px 18px;
-      background:linear-gradient(135deg,#250303,#740b0b,#280303);
+      background:linear-gradient(135deg,#110325,#360b74,#120328);
       isolation:isolate;
     }
     .welcome-investment-section:before {
@@ -602,8 +602,8 @@ def home():
       position:absolute;
       inset:-30px;
       background:
-        radial-gradient(circle at 20% 30%,#d99a2055,transparent 35%),
-        radial-gradient(circle at 80% 65%,#ff252555,transparent 40%);
+        radial-gradient(circle at 20% 30%,#6c20d955,transparent 35%),
+        radial-gradient(circle at 80% 65%,#7e25ff55,transparent 40%);
       filter:blur(22px);
       z-index:-1;
     }
@@ -614,8 +614,8 @@ def home():
       opacity:.16;
       filter:blur(3px);
       background:
-        linear-gradient(145deg,transparent 45%,#ffd45e 46%,transparent 48%),
-        repeating-linear-gradient(90deg,transparent 0 65px,#ffdc75 66px 68px,transparent 69px 100px);
+        linear-gradient(145deg,transparent 45%,#a05eff 46%,transparent 48%),
+        repeating-linear-gradient(90deg,transparent 0 65px,#ae75ff 66px 68px,transparent 69px 100px);
     }
     .welcome-plans {
       max-width:720px;
@@ -625,15 +625,15 @@ def home():
       gap:22px;
     }
     .welcome-plan {
-      background:linear-gradient(140deg,#520909dd,#210303ee);
-      border:1px solid #e5b84b;
+      background:linear-gradient(140deg,#270952dd,#0f0321ee);
+      border:1px solid #8a4be5;
       border-radius:22px;
       padding:28px 22px;
       text-align:center;
-      box-shadow:0 0 24px #d99a2033;
+      box-shadow:0 0 24px #6c20d933;
     }
     .welcome-plan h3 {
-      color:#ffdc75;
+      color:#ae75ff;
       font-size:27px;
       margin:5px;
     }
@@ -644,7 +644,7 @@ def home():
       margin:15px 0;
     }
     .welcome-plan p {
-      color:#f1d7b7;
+      color:#cfb7f1;
       line-height:1.8;
     }
     .welcome-plan a {
@@ -652,8 +652,8 @@ def home():
       margin-top:12px;
       padding:14px 30px;
       border-radius:30px;
-      background:linear-gradient(90deg,#d99a20,#ffe18a);
-      color:#300505;
+      background:linear-gradient(90deg,#6c20d9,#ba8aff);
+      color:#170530;
       text-decoration:none;
       font-weight:bold;
     }
@@ -662,9 +662,9 @@ def home():
       margin:25px auto 0;
       padding:20px;
       text-align:center;
-      color:#ffe5a0;
-      background:#300707dd;
-      border:1px solid #dca52f;
+      color:#c7a0ff;
+      background:#180730dd;
+      border:1px solid #762fdc;
       border-radius:15px;
       font-size:18px;
       font-weight:bold;
@@ -672,13 +672,13 @@ def home():
     .investment-disclaimer {
       max-width:680px;
       margin:15px auto 0;
-      color:#e7cbb0;
+      color:#c7b0e7;
       text-align:center;
       font-size:12px;
       line-height:1.7;
     }
 
-    .apex-footer{text-align:center;padding:30px 15px;background:#200404;color:#c9aa7c;font-size:13px;line-height:1.9}
+    .apex-footer{text-align:center;padding:30px 15px;background:#0f0420;color:#9c7cc9;font-size:13px;line-height:1.9}
     @media(max-width:700px){
       .apex-nav{flex-direction:column;text-align:center}
       .apex-nav .brand{font-size:25px}
@@ -743,7 +743,7 @@ def home():
             <h3>VIP 1</h3>
             <div class="plan-amount">₦3,000</div>
             <p>Entry investment plan</p>
-            <p>Advertised daily figure: <strong style="color:#ffdc75">₦200</strong></p>
+            <p>Advertised daily figure: <strong style="color:#ae75ff">₦200</strong></p>
             <a href="/register">EXPLORE VIP 1</a>
           </div>
 
@@ -751,13 +751,13 @@ def home():
             <h3>VIP 2</h3>
             <div class="plan-amount">₦6,000</div>
             <p>Higher entry investment plan</p>
-            <p>Advertised daily figure: <strong style="color:#ffdc75">₦400</strong></p>
+            <p>Advertised daily figure: <strong style="color:#ae75ff">₦400</strong></p>
             <a href="/register">EXPLORE VIP 2</a>
           </div>
         </div>
 
         <div class="withdrawal-notice">
-          MINIMUM WITHDRAWAL: ₦400
+          MINIMUM WITHDRAWAL: ₦1,000
         </div>
 
       </section>
@@ -815,7 +815,7 @@ def register():
                 INSERT INTO users
                     (fullname, email, phone, username, password,
                      balance, referral_code, referred_by)
-                VALUES (%s, %s, %s, %s, %s, 400, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, 2000, %s, %s)
                 RETURNING id
             """, (
                 fullname, email, phone, username,
@@ -834,7 +834,7 @@ def register():
             cur.execute("""
                 INSERT INTO transactions(user_id, type, amount, status)
                 VALUES(%s, %s, %s, %s)
-            """, (new_user_id, "Welcome Bonus", 400, "completed"))
+            """, (new_user_id, "Welcome Bonus", 2000, "completed"))
 
             con.commit()
             flash("Account created successfully. Your referral code is " +
@@ -854,20 +854,20 @@ def register():
 
     return render_template_string(STYLE + """
     <style>
-    .auth-page{min-height:80vh;padding:35px 16px 55px;background:radial-gradient(circle at top,#690e0e,#190303 65%)}
-    .auth-card{max-width:470px;width:100%;margin:20px auto;background:linear-gradient(145deg,#3b0909,#200404);border:1px solid #bd9037;border-radius:22px;padding:32px;box-shadow:0 15px 45px #0007}
-    .auth-brand{text-align:center;color:#ffda75;font-size:27px;font-weight:900}
-    .auth-card h1{text-align:center;color:#ffe09a;font-size:30px;margin:20px 0 8px}
-    .auth-intro{text-align:center;color:#d9bda0;line-height:1.7;font-size:14px;margin-bottom:24px}
-    .auth-card label{display:block;color:#f3d9ad;font-size:14px;margin:15px 0 7px}
-    .auth-card input{width:100%;padding:15px;background:#190303;border:1px solid #805c2b;border-radius:10px;color:white;font-size:16px;outline:none}
-    .auth-card input:focus{border-color:#ffdb76;box-shadow:0 0 0 2px #ffdb7622}
-    .auth-submit{width:100%;margin-top:23px;padding:16px;border:0;border-radius:30px;background:linear-gradient(100deg,#d99b23,#ffe58b);color:#310505;font-weight:900;font-size:16px;cursor:pointer}
-    .auth-bottom{text-align:center;color:#d9bda0;margin-top:22px;font-size:14px}
-    .auth-bottom a{color:#ffdc79;font-weight:bold;text-decoration:none}
-    .auth-message{padding:12px;background:#5b1111;border-radius:9px;color:#ffe1b1;margin:12px 0}
+    .auth-page{min-height:80vh;padding:35px 16px 55px;background:radial-gradient(circle at top,#330e69,#0c0319 65%)}
+    .auth-card{max-width:470px;width:100%;margin:20px auto;background:linear-gradient(145deg,#1e093b,#0f0420);border:1px solid #6e37bd;border-radius:22px;padding:32px;box-shadow:0 15px 45px #0007}
+    .auth-brand{text-align:center;color:#ae75ff;font-size:27px;font-weight:900}
+    .auth-card h1{text-align:center;color:#c39aff;font-size:30px;margin:20px 0 8px}
+    .auth-intro{text-align:center;color:#b7a0d9;line-height:1.7;font-size:14px;margin-bottom:24px}
+    .auth-card label{display:block;color:#caadf3;font-size:14px;margin:15px 0 7px}
+    .auth-card input{width:100%;padding:15px;background:#0c0319;border:1px solid #4e2b80;border-radius:10px;color:white;font-size:16px;outline:none}
+    .auth-card input:focus{border-color:#ae76ff;box-shadow:0 0 0 2px #ae76ff22}
+    .auth-submit{width:100%;margin-top:23px;padding:16px;border:0;border-radius:30px;background:linear-gradient(100deg,#6e23d9,#bb8bff);color:#170531;font-weight:900;font-size:16px;cursor:pointer}
+    .auth-bottom{text-align:center;color:#b7a0d9;margin-top:22px;font-size:14px}
+    .auth-bottom a{color:#b079ff;font-weight:bold;text-decoration:none}
+    .auth-message{padding:12px;background:#2f115b;border-radius:9px;color:#d1b1ff;margin:12px 0}
     .auth-back{text-align:center;margin-top:20px}
-    .auth-back a{color:#e7c47d;text-decoration:none}
+    .auth-back a{color:#a87de7;text-decoration:none}
     @media(max-width:480px){.auth-card{padding:25px 19px}.auth-card h1{font-size:27px}}
     </style>
     <main class="auth-page">
@@ -938,20 +938,20 @@ def login():
 
     return render_template_string(STYLE + """
     <style>
-    .auth-page{min-height:80vh;padding:45px 16px 65px;background:radial-gradient(circle at top,#720f0f,#190303 65%)}
-    .auth-card{max-width:440px;width:100%;margin:35px auto;background:linear-gradient(145deg,#3b0909,#200404);border:1px solid #bd9037;border-radius:22px;padding:34px;box-shadow:0 15px 45px #0007}
-    .auth-brand{text-align:center;color:#ffda75;font-size:28px;font-weight:900}
-    .auth-card h1{text-align:center;color:#ffe09a;font-size:31px;margin:24px 0 8px}
-    .auth-intro{text-align:center;color:#d9bda0;line-height:1.8;font-size:14px;margin-bottom:27px}
-    .auth-card label{display:block;color:#f3d9ad;font-size:14px;margin:16px 0 8px}
-    .auth-card input{width:100%;padding:16px;background:#190303;border:1px solid #805c2b;border-radius:10px;color:white;font-size:16px;outline:none}
-    .auth-card input:focus{border-color:#ffdb76;box-shadow:0 0 0 2px #ffdb7622}
-    .auth-submit{width:100%;margin-top:25px;padding:16px;border:0;border-radius:30px;background:linear-gradient(100deg,#d99b23,#ffe58b);color:#310505;font-weight:900;font-size:16px;cursor:pointer}
-    .auth-bottom{text-align:center;color:#d9bda0;margin-top:25px;font-size:14px}
-    .auth-bottom a{color:#ffdc79;font-weight:bold;text-decoration:none}
-    .auth-message{padding:12px;background:#5b1111;border-radius:9px;color:#ffe1b1;margin:12px 0}
+    .auth-page{min-height:80vh;padding:45px 16px 65px;background:radial-gradient(circle at top,#380f72,#0c0319 65%)}
+    .auth-card{max-width:440px;width:100%;margin:35px auto;background:linear-gradient(145deg,#1e093b,#0f0420);border:1px solid #6e37bd;border-radius:22px;padding:34px;box-shadow:0 15px 45px #0007}
+    .auth-brand{text-align:center;color:#ae75ff;font-size:28px;font-weight:900}
+    .auth-card h1{text-align:center;color:#c39aff;font-size:31px;margin:24px 0 8px}
+    .auth-intro{text-align:center;color:#b7a0d9;line-height:1.8;font-size:14px;margin-bottom:27px}
+    .auth-card label{display:block;color:#caadf3;font-size:14px;margin:16px 0 8px}
+    .auth-card input{width:100%;padding:16px;background:#0c0319;border:1px solid #4e2b80;border-radius:10px;color:white;font-size:16px;outline:none}
+    .auth-card input:focus{border-color:#ae76ff;box-shadow:0 0 0 2px #ae76ff22}
+    .auth-submit{width:100%;margin-top:25px;padding:16px;border:0;border-radius:30px;background:linear-gradient(100deg,#6e23d9,#bb8bff);color:#170531;font-weight:900;font-size:16px;cursor:pointer}
+    .auth-bottom{text-align:center;color:#b7a0d9;margin-top:25px;font-size:14px}
+    .auth-bottom a{color:#b079ff;font-weight:bold;text-decoration:none}
+    .auth-message{padding:12px;background:#2f115b;border-radius:9px;color:#d1b1ff;margin:12px 0}
     .auth-back{text-align:center;margin-top:22px}
-    .auth-back a{color:#e7c47d;text-decoration:none}
+    .auth-back a{color:#a87de7;text-decoration:none}
     @media(max-width:480px){.auth-card{padding:27px 20px}.auth-card h1{font-size:27px}}
     </style>
     <main class="auth-page">
@@ -1073,12 +1073,12 @@ def referrals():
                 * { box-sizing:border-box; }
                 body {
                     margin:0; padding:20px;
-                    background:#07111d; color:#fff;
+                    background:#10071d; color:#fff;
                     font-family:Arial,sans-serif;
                 }
                 .container { max-width:650px; margin:25px auto; }
                 .card {
-                    background:#102235; border:1px solid #23435b;
+                    background:#1f1035; border:1px solid #23435b;
                     border-radius:15px; padding:20px;
                     margin-bottom:16px;
                 }
@@ -1090,7 +1090,7 @@ def referrals():
                 }
                 .link {
                     width:100%; padding:12px; border-radius:8px;
-                    border:1px solid #34536b; background:#07111d;
+                    border:1px solid #34536b; background:#10071d;
                     color:white; margin:10px 0;
                 }
                 button, .back {
@@ -1105,7 +1105,7 @@ def referrals():
                     gap:12px;
                 }
                 .stat {
-                    background:#0a1928; padding:15px;
+                    background:#160a28; padding:15px;
                     border-radius:10px;
                 }
                 .stat strong {
@@ -1142,7 +1142,7 @@ def referrals():
                     <div class="stat">Total Earnings<strong>₦{{ "%.2f"|format(total) }}</strong></div>
                     <div class="stat">Direct Referrals<strong>{{ count }}</strong></div>
                 </div>
-                <p class="muted" style="margin-top:18px;padding:14px;background:#0a1928;border-radius:10px;line-height:1.6">
+                <p class="muted" style="margin-top:18px;padding:14px;background:#160a28;border-radius:10px;line-height:1.6">
                     💰 <strong>Wallet Information:</strong> All referral commissions are automatically credited to your normal account balance. You do not have a separate referral wallet.
                 </p>
             </div>
@@ -1230,51 +1230,51 @@ def dashboard():
         align-items:center;
         gap:12px;
         padding:18px;
-        background:linear-gradient(120deg,#650707,#210202);
-        border:1px solid #dca52f;
+        background:linear-gradient(120deg,#2e0765,#0f0221);
+        border:1px solid #762fdc;
         border-radius:17px;
-        box-shadow:0 0 18px #ff202044;
+        box-shadow:0 0 18px #7b20ff44;
     }
     .dash-logo{
-        color:#ffdc76;
+        color:#ae76ff;
         font-size:24px;
         font-weight:900;
-        text-shadow:0 0 12px #ffbd35;
+        text-shadow:0 0 12px #8835ff;
     }
     .dash-logout{
         padding:11px 19px;
         border-radius:25px;
         color:white;
-        background:linear-gradient(120deg,#a90000,#ff2424);
-        border:1px solid #ffb84d;
+        background:linear-gradient(120deg,#4500a9,#7e24ff);
+        border:1px solid #964dff;
         text-decoration:none;
         font-weight:bold;
-        box-shadow:0 0 13px #ff222277;
+        box-shadow:0 0 13px #7d22ff77;
     }
     .dash-welcome{
         margin:28px 0 18px;
-        color:#ffe19a;
+        color:#c39aff;
         font-size:27px;
-        text-shadow:0 0 13px #e5a52b88;
+        text-shadow:0 0 13px #772be588;
     }
     .balance-card{
         padding:27px;
         border-radius:20px;
-        background:linear-gradient(135deg,#850b0b,#260303 75%);
-        border:2px solid #e5b342;
-        box-shadow:0 0 15px #ff303055,0 0 30px #d99b2355;
+        background:linear-gradient(135deg,#3d0b85,#110326 75%);
+        border:2px solid #8542e5;
+        box-shadow:0 0 15px #8530ff55,0 0 30px #6e23d955;
     }
-    .balance-label{color:#f8dca1;font-size:15px}
+    .balance-label{color:#c5a1f8;font-size:15px}
     .balance-number{
-        color:#ffdf79;
+        color:#b079ff;
         font-size:36px;
         font-weight:900;
         margin-top:10px;
-        text-shadow:0 0 16px #ffb52c;
+        text-shadow:0 0 16px #832cff;
         overflow-wrap:anywhere;
     }
     .section-title{
-        color:#ffdf83;
+        color:#b683ff;
         font-size:22px;
         margin:32px 0 17px;
     }
@@ -1284,15 +1284,15 @@ def dashboard():
         gap:17px;
     }
     .vip-card{
-        background:linear-gradient(145deg,#720808,#260303);
-        border:2px solid #e7b744;
+        background:linear-gradient(145deg,#330872,#110326);
+        border:2px solid #8744e7;
         border-radius:19px;
         padding:23px 17px;
         text-align:center;
-        box-shadow:0 0 13px #ff282844,0 0 24px #e7a52b33;
+        box-shadow:0 0 13px #8028ff44,0 0 24px #782be733;
     }
     .vip-name{
-        color:#ffe18a;
+        color:#ba8aff;
         font-size:23px;
         font-weight:900;
     }
@@ -1303,7 +1303,7 @@ def dashboard():
         margin:15px 0 8px;
     }
     .vip-reward{
-        color:#ffdc60;
+        color:#a160ff;
         font-size:17px;
         font-weight:bold;
     }
@@ -1315,29 +1315,29 @@ def dashboard():
         min-height:57px;
         padding:14px 10px;
         border-radius:13px;
-        background:linear-gradient(110deg,#a80000,#f12626,#a80000);
-        border:1px solid #ffdc78;
+        background:linear-gradient(110deg,#4500a8,#7926f1,#4500a8);
+        border:1px solid #af78ff;
         color:white;
         text-decoration:none;
         font-size:15px;
         font-weight:900;
-        box-shadow:0 0 10px #ff252566,0 0 19px #ff252533;
+        box-shadow:0 0 10px #7e25ff66,0 0 19px #7e25ff33;
         transition:.2s;
     }
     .glow-btn.gold{
-        background:linear-gradient(110deg,#b77b12,#ffe18a,#c58a20);
-        color:#390500;
-        box-shadow:0 0 12px #ffc34288,0 0 22px #ffc34233;
+        background:linear-gradient(110deg,#5612b7,#ba8aff,#6420c5);
+        color:#170039;
+        box-shadow:0 0 12px #8f42ff88,0 0 22px #8f42ff33;
     }
     .glow-btn:active{transform:scale(.97)}
     .action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .dash-note{
         margin-top:25px;
         padding:17px;
-        border:1px solid #a8792c;
+        border:1px solid #5f2ca8;
         border-radius:13px;
-        color:#e9d3a5;
-        background:#350606;
+        color:#c1a5e9;
+        background:#190635;
         font-size:13px;
         line-height:1.7;
     }
@@ -1353,8 +1353,8 @@ def dashboard():
     @media(prefers-reduced-motion:no-preference){
         .vip-card{animation:goldGlow 3s ease-in-out infinite alternate}
         @keyframes goldGlow{
-            from{box-shadow:0 0 9px #ff282833,0 0 15px #e7a52b22}
-            to{box-shadow:0 0 17px #ff282266,0 0 27px #e7a52b55}
+            from{box-shadow:0 0 9px #8028ff33,0 0 15px #782be722}
+            to{box-shadow:0 0 17px #7d22ff66,0 0 27px #782be755}
         }
     }
     </style>
@@ -1392,27 +1392,24 @@ def dashboard():
       <h2 class="section-title">✦ Choose Your Investment Plan</h2>
 
       <div class="plan-grid">
+        {% for plan in [
+          ("VIP 1", 4500, 1500, 150000),
+          ("VIP 2", 10000, 3333, 333000),
+          ("VIP 3", 30000, 10714, 1071400),
+          ("VIP 4", 80000, 28571, 2857000)
+        ] %}
         <div class="vip-card">
-          <div class="vip-name">VIP 1</div>
-          <div class="vip-price">₦3,000</div>
-          <div class="vip-reward">Advertised daily figure: ₦200</div>
-          <p style="color:#e9cba0">View plan details and terms</p>
+          <div class="vip-name">{{plan[0]}}</div>
+          <div class="vip-price">₦{{"{:,.0f}".format(plan[1])}}</div>
+          <div class="vip-reward">Daily reward: ₦{{"{:,.0f}".format(plan[2])}}</div>
+          <div class="vip-reward">Total shown: ₦{{"{:,.0f}".format(plan[3])}}</div>
+          <p style="color:#bea0e9"></p>
           <form method="POST" action="/activate-plan">
-            <input type="hidden" name="plan" value="VIP 1">
-            <button class="glow-btn gold" style="width:100%;cursor:pointer">ACTIVATE VIP 1</button>
+            <input type="hidden" name="plan" value="{{plan[0]}}">
+            <button class="glow-btn gold" style="width:100%;cursor:pointer">ACTIVATE {{plan[0]}}</button>
           </form>
         </div>
-
-        <div class="vip-card">
-          <div class="vip-name">VIP 2</div>
-          <div class="vip-price">₦6,000</div>
-          <div class="vip-reward">Advertised daily figure: ₦400</div>
-          <p style="color:#e9cba0">View plan details and terms</p>
-          <form method="POST" action="/activate-plan">
-            <input type="hidden" name="plan" value="VIP 2">
-            <button class="glow-btn gold" style="width:100%;cursor:pointer">ACTIVATE VIP 2</button>
-          </form>
-        </div>
+        {% endfor %}
       </div>
 
     </main>
@@ -1426,8 +1423,10 @@ def activate_plan():
         return redirect("/login")
 
     plans = {
-        "VIP 1": (3000, 200),
-        "VIP 2": (6000, 400)
+        "VIP 1": (4500, 1500),
+        "VIP 2": (10000, 3333),
+        "VIP 3": (30000, 10714),
+        "VIP 4": (80000, 28571)
     }
 
     plan = request.form.get("plan", "").strip()
@@ -1613,7 +1612,7 @@ def daily_rewards():
             if not investment:
                 message = "Active investment not found."
             else:
-                rewards = {"VIP 1": 200, "VIP 2": 400}
+                rewards = {"VIP 1": 1500, "VIP 2": 3333, "VIP 3": 10714, "VIP 4": 28571}
                 reward = rewards.get(investment["plan"])
 
                 if reward is None:
@@ -1701,27 +1700,27 @@ def daily_rewards():
         balance = balance_row["balance"] if balance_row else 0
 
         return render_template_string(STYLE + """
-        <main style="max-width:750px;margin:30px auto;padding:18px;color:#ffe19a">
+        <main style="max-width:750px;margin:30px auto;padding:18px;color:#c39aff">
           <h1>🎁 Daily Rewards</h1>
-          <div style="background:#390606;border:1px solid #dca52f;padding:18px;border-radius:14px">
+          <div style="background:#1b0639;border:1px solid #762fdc;padding:18px;border-radius:14px">
             <p>AVAILABLE BALANCE</p>
             <h2>₦{{"{:,.2f}".format(balance)}}</h2>
           </div>
 
           {% if message %}
-          <div style="padding:15px;background:#450909;border:1px solid #e5b342;border-radius:12px;margin:15px 0">
+          <div style="padding:15px;background:#220945;border:1px solid #8542e5;border-radius:12px;margin:15px 0">
             {{message}}
           </div>
           {% endif %}
 
           {% for inv in investments %}
-          <div style="background:#390606;border:1px solid #dca52f;border-radius:15px;padding:20px;margin:15px 0">
+          <div style="background:#1b0639;border:1px solid #762fdc;border-radius:15px;padding:20px;margin:15px 0">
             <h2>{{inv.plan}}</h2>
-            <h3>Daily reward: ₦{{"{:,.2f}".format(200 if inv.plan == "VIP 1" else 400)}}</h3>
+            <h3>Daily reward: ₦{{"{:,.2f}".format(1500 if inv.plan == "VIP 1" else 3333 if inv.plan == "VIP 2" else 10714 if inv.plan == "VIP 3" else 28571)}}</h3>
             <p>One successful claim every 24 hours.</p>
             <form method="POST">
               <input type="hidden" name="investment_id" value="{{inv.id}}">
-              <button style="padding:14px;width:100%;border:1px solid #ffdc78;border-radius:10px;background:#a80000;color:white;font-weight:bold">
+              <button style="padding:14px;width:100%;border:1px solid #af78ff;border-radius:10px;background:#4500a8;color:white;font-weight:bold">
                 CLAIM DAILY REWARD
               </button>
             </form>
@@ -1737,7 +1736,7 @@ def daily_rewards():
             <p>No reward claims yet.</p>
           {% endfor %}
 
-          <a href="/dashboard" style="color:#ffdc78">← Back to dashboard</a>
+          <a href="/dashboard" style="color:#af78ff">← Back to dashboard</a>
         </main>
         """, investments=investments, claims=claims, balance=balance)
 
@@ -1769,18 +1768,18 @@ def my_investments():
         investments = cur.fetchall()
 
         return render_template_string(STYLE + """
-        <main style="max-width:850px;margin:30px auto;padding:18px;color:#ffe19a">
+        <main style="max-width:850px;margin:30px auto;padding:18px;color:#c39aff">
             <h1 style="text-align:center">⭐ My Investments</h1>
             <p style="text-align:center;color:#ddd">
                 View your activated investment plans.
             </p>
 
             {% for inv in investments %}
-            <div style="background:#390606;border:1px solid #dca52f;
+            <div style="background:#1b0639;border:1px solid #762fdc;
                         border-radius:16px;padding:22px;margin:18px 0;
-                        box-shadow:0 0 15px #7b3900">
+                        box-shadow:0 0 15px #32007b">
 
-                <h2 style="color:#ffdc78">{{ inv.plan }}</h2>
+                <h2 style="color:#af78ff">{{ inv.plan }}</h2>
 
                 <p>Amount paid:
                     <strong>₦{{ "{:,.2f}".format(inv.amount) }}</strong>
@@ -1799,7 +1798,7 @@ def my_investments():
                 {% endif %}
             </div>
             {% else %}
-            <div style="background:#390606;border:1px solid #dca52f;
+            <div style="background:#1b0639;border:1px solid #762fdc;
                         border-radius:14px;padding:25px;text-align:center">
                 <h3>No investment plan activated yet.</h3>
                 <p>Choose VIP 1 or VIP 2 from your dashboard to get started.</p>
@@ -1807,7 +1806,7 @@ def my_investments():
             {% endfor %}
 
             <a href="/dashboard" style="display:block;text-align:center;
-               color:#ffdc78;margin-top:25px">
+               color:#af78ff;margin-top:25px">
                 ← Back to Dashboard
             </a>
         </main>
@@ -1851,7 +1850,7 @@ def withdraw():
 
     if not withdrawals_open:
         return render_template_string(
-            STYLE + "<main style='max-width:500px;margin:60px auto;padding:25px;color:#ffe19a;text-align:center'><h2>Withdrawals Temporarily Closed</h2><p>New withdrawal requests are currently unavailable. Please check again later.</p><a href='/dashboard'>Back to Dashboard</a></main>"
+            STYLE + "<main style='max-width:500px;margin:60px auto;padding:25px;color:#c39aff;text-align:center'><h2>Withdrawals Temporarily Closed</h2><p>New withdrawal requests are currently unavailable. Please check again later.</p><a href='/dashboard'>Back to Dashboard</a></main>"
         )
 
     message = None
@@ -1866,10 +1865,10 @@ def withdraw():
         try:
             from decimal import Decimal, InvalidOperation
             amount = Decimal(amount_text)
-            if not amount.is_finite() or amount < Decimal("400"):
+            if not amount.is_finite() or amount < Decimal("1000"):
                 raise ValueError()
         except (InvalidOperation, ValueError):
-            message = "Minimum withdrawal is ₦400. Enter a valid amount."
+            message = "Minimum withdrawal is ₦1,000. Enter a valid amount."
 
         if not message and (
             not bank or not account_name
@@ -1949,22 +1948,22 @@ def withdraw():
         padding:20px 15px 50px;
     }
     .withdraw-card{
-        background:linear-gradient(145deg,#700808,#210303);
-        border:2px solid #e4b343;
+        background:linear-gradient(145deg,#330870,#0f0321);
+        border:2px solid #8543e4;
         border-radius:22px;
         padding:27px 22px;
-        box-shadow:0 0 18px #ff222244,0 0 28px #e7a52b33;
+        box-shadow:0 0 18px #7d22ff44,0 0 28px #782be733;
     }
     .withdraw-card h1{
-        color:#ffdf80;
+        color:#b480ff;
         text-align:center;
         font-size:27px;
     }
     .withdraw-min{
         text-align:center;
-        background:#390606;
-        color:#ffdf80;
-        border:1px solid #dca43b;
+        background:#1b0639;
+        color:#b480ff;
+        border:1px solid #7d3bdc;
         padding:14px;
         border-radius:12px;
         font-weight:bold;
@@ -1972,7 +1971,7 @@ def withdraw():
     }
     .withdraw-card label{
         display:block;
-        color:#ffe1a1;
+        color:#c8a1ff;
         margin:17px 0 8px;
         font-weight:bold;
     }
@@ -1981,8 +1980,8 @@ def withdraw():
         min-width:0;
         padding:15px;
         border-radius:10px;
-        border:1px solid #b98a37;
-        background:#190303;
+        border:1px solid #6c37b9;
+        background:#0c0319;
         color:white;
         font-size:16px;
     }
@@ -1990,27 +1989,27 @@ def withdraw():
         width:100%;
         padding:16px;
         margin-top:24px;
-        border:1px solid #ffe18b;
+        border:1px solid #bb8bff;
         border-radius:30px;
-        background:linear-gradient(100deg,#a90000,#f12a2a);
+        background:linear-gradient(100deg,#4500a9,#7c2af1);
         color:white;
         font-size:16px;
         font-weight:900;
-        box-shadow:0 0 15px #ff292966;
+        box-shadow:0 0 15px #8129ff66;
     }
     .withdraw-message{
         padding:13px;
         margin:15px 0;
         border-radius:10px;
-        background:#4a0909;
-        color:#ffe3a2;
+        background:#24094a;
+        color:#c8a2ff;
         text-align:center;
     }
     .withdraw-back{
         display:block;
         text-align:center;
         margin-top:22px;
-        color:#ffdf80;
+        color:#b480ff;
         text-decoration:none;
     }
     </style>
@@ -2018,13 +2017,13 @@ def withdraw():
     <main class="withdraw-page">
       <div class="withdraw-card">
         <h1>💸 Withdraw Funds</h1>
-        <p style="text-align:center;color:#e9cba0">
+        <p style="text-align:center;color:#bea0e9">
           Enter your correct bank details to request a withdrawal.
         </p>
 
         <div class="withdraw-min">
           MINIMUM WITHDRAWAL<br>
-          <span style="font-size:27px">₦400</span><br>
+          <span style="font-size:27px">₦1,000</span><br>
           Applies to VIP 1 and VIP 2
         </div>
 
@@ -2047,8 +2046,8 @@ def withdraw():
                  placeholder="Enter account number" required>
 
           <label>Withdrawal Amount (₦)</label>
-          <input name="amount" type="number" min="400" step="0.01"
-                 placeholder="Minimum ₦400" required>
+          <input name="amount" type="number" min="1000" step="0.01"
+                 placeholder="Minimum ₦1,000" required>
 
           <button class="withdraw-submit" type="submit">
             SUBMIT WITHDRAWAL REQUEST →
@@ -2079,10 +2078,10 @@ def deposit():
 
         try:
             amount = Decimal(amount_text)
-            if not amount.is_finite() or amount <= 0:
+            if not amount.is_finite() or amount < Decimal("4500"):
                 raise ValueError()
         except (InvalidOperation, ValueError):
-            message = "Enter a valid deposit amount."
+            message = "Minimum deposit is ₦4,500. Enter a valid amount."
         else:
             if not sender:
                 message = "Enter the sender's name."
@@ -2110,50 +2109,50 @@ def deposit():
     <style>
     .deposit-page{max-width:540px;margin:30px auto;padding:18px 14px 45px}
     .deposit-card{
-      background:linear-gradient(145deg,#710707,#210303);
-      border:2px solid #e6b643;border-radius:22px;padding:25px 20px;
-      box-shadow:0 0 18px #ff252544,0 0 25px #e5a52b33;
+      background:linear-gradient(145deg,#320771,#0f0321);
+      border:2px solid #8643e6;border-radius:22px;padding:25px 20px;
+      box-shadow:0 0 18px #7e25ff44,0 0 25px #772be533;
     }
-    .deposit-card h1{text-align:center;color:#ffdf80}
+    .deposit-card h1{text-align:center;color:#b480ff}
     .account-box{
-      background:#300505;border:1px solid #d9a53d;
+      background:#170530;border:1px solid #7d3dd9;
       border-radius:15px;padding:19px;margin:20px 0;
     }
-    .account-box p{color:#e8cda0;margin:12px 0}
-    .account-box strong{color:#ffdf80}
+    .account-box p{color:#bea0e8;margin:12px 0}
+    .account-box strong{color:#b480ff}
     .account-number{
       font-size:27px;font-weight:900;color:#fff;
       letter-spacing:1px;overflow-wrap:anywhere
     }
-    .deposit-card label{display:block;color:#ffe0a0;margin:17px 0 8px}
+    .deposit-card label{display:block;color:#c7a0ff;margin:17px 0 8px}
     .deposit-card input{
       width:100%;padding:15px;border-radius:10px;
-      border:1px solid #b88a36;background:#190303;
+      border:1px solid #6b36b8;background:#0c0319;
       color:white;font-size:16px
     }
     .deposit-submit{
-      width:100%;padding:16px;margin-top:23px;border:1px solid #ffe18b;
-      border-radius:30px;background:linear-gradient(100deg,#a90000,#f22b2b);
+      width:100%;padding:16px;margin-top:23px;border:1px solid #bb8bff;
+      border-radius:30px;background:linear-gradient(100deg,#4500a9,#7d2bf2);
       color:white;font-weight:900;font-size:16px;
-      box-shadow:0 0 15px #ff292966
+      box-shadow:0 0 15px #8129ff66
     }
     .deposit-message{
-      background:#470909;color:#ffe2a0;padding:13px;
+      background:#220947;color:#c7a0ff;padding:13px;
       border-radius:10px;margin:15px 0;line-height:1.5
     }
-    .deposit-back{display:block;text-align:center;margin-top:20px;color:#ffdf80}
+    .deposit-back{display:block;text-align:center;margin-top:20px;color:#b480ff}
     </style>
 
     <main class="deposit-page">
       <div class="deposit-card">
         <h1>💳 Make a Deposit</h1>
-        <p style="text-align:center;color:#e9cba0">
+        <p style="text-align:center;color:#bea0e9">
           Transfer to the account below, then submit your payment details.
         </p>
 
         <div class="account-box">
           <p>PAYMENT METHOD</p>
-          <h2 style="color:#ffdf80;margin:5px 0">OPay</h2>
+          <h2 style="color:#b480ff;margin:5px 0">OPay</h2>
           <p>ACCOUNT NAME</p>
           <strong>CHIDERE MUORAH</strong>
           <p>ACCOUNT NUMBER</p>
@@ -2171,8 +2170,8 @@ def deposit():
                  maxlength="100" required>
 
           <label>Amount Sent (₦)</label>
-          <input name="amount" type="number" min="1" step="0.01"
-                 placeholder="Enter amount sent" required>
+          <input name="amount" type="number" min="4500" step="0.01"
+                 placeholder="Minimum ₦4,500" required>
 
           <button class="deposit-submit" type="submit">
             SUBMIT DEPOSIT →
@@ -2226,12 +2225,12 @@ def history():
         records = cur.fetchall()
 
         return render_template_string(STYLE + """
-        <main style="max-width:900px;margin:30px auto;padding:18px;color:#ffe19a">
+        <main style="max-width:900px;margin:30px auto;padding:18px;color:#c39aff">
           <h1>📜 Account History</h1>
           <p>Deposits, withdrawals, investments and reward activities.</p>
 
           {% for item in records %}
-          <div style="background:#390606;border:1px solid #dca52f;border-radius:13px;padding:17px;margin:13px 0">
+          <div style="background:#1b0639;border:1px solid #762fdc;border-radius:13px;padding:17px;margin:13px 0">
             <h3>{{item.activity}}</h3>
             <p>Amount: ₦{{"{:,.2f}".format(item.amount)}}</p>
             <p>Details: {{item.details}}</p>
@@ -2242,7 +2241,7 @@ def history():
           <p>No account activities yet.</p>
           {% endfor %}
 
-          <a href="/dashboard" style="color:#ffdc78">← Back to dashboard</a>
+          <a href="/dashboard" style="color:#af78ff">← Back to dashboard</a>
         </main>
         """, records=records)
 
@@ -2279,15 +2278,15 @@ def admin_login():
             message = "Incorrect admin username or password."
 
     return render_template_string(STYLE + """
-    <main style="max-width:430px;margin:55px auto;padding:20px;color:#ffe19a">
-      <div style="background:linear-gradient(145deg,#710707,#210303);
-      border:2px solid #e5b342;border-radius:20px;padding:25px;
-      box-shadow:0 0 22px #ff252544">
-        <h1 style="text-align:center;color:#ffdf80">✦ APEX ADMIN</h1>
+    <main style="max-width:430px;margin:55px auto;padding:20px;color:#c39aff">
+      <div style="background:linear-gradient(145deg,#320771,#0f0321);
+      border:2px solid #8542e5;border-radius:20px;padding:25px;
+      box-shadow:0 0 22px #7e25ff44">
+        <h1 style="text-align:center;color:#b480ff">✦ APEX ADMIN</h1>
         <p style="text-align:center">Administrator Login</p>
 
         {% if message %}
-        <p style="background:#4b0808;padding:12px;border-radius:9px">
+        <p style="background:#23084b;padding:12px;border-radius:9px">
           {{message}}
         </p>
         {% endif %}
@@ -2295,16 +2294,16 @@ def admin_login():
         <form method="POST">
           <label>Admin Username</label>
           <input name="username" required
-          style="width:100%;padding:14px;margin:10px 0;background:#190303;
-          color:white;border:1px solid #dca52f;border-radius:9px">
+          style="width:100%;padding:14px;margin:10px 0;background:#0c0319;
+          color:white;border:1px solid #762fdc;border-radius:9px">
 
           <label>Admin Password</label>
           <input type="password" name="password" required
-          style="width:100%;padding:14px;margin:10px 0;background:#190303;
-          color:white;border:1px solid #dca52f;border-radius:9px">
+          style="width:100%;padding:14px;margin:10px 0;background:#0c0319;
+          color:white;border:1px solid #762fdc;border-radius:9px">
 
           <button style="width:100%;padding:15px;margin-top:15px;
-          background:#a90000;color:white;border:1px solid #ffdc78;
+          background:#4500a9;color:white;border:1px solid #af78ff;
           border-radius:12px;font-weight:bold">
             LOGIN TO ADMIN
           </button>
@@ -2394,24 +2393,24 @@ def admin_dashboard():
             flex-wrap: wrap;
             gap: 15px;
             padding: 23px;
-            border: 1px solid #d9aa4d;
+            border: 1px solid #864dd9;
             border-radius: 20px;
             background:
-              radial-gradient(circle at right,#a0000033,transparent 45%),
-              linear-gradient(120deg,#390707,#100505);
-            box-shadow: 0 0 25px #b0000033;
+              radial-gradient(circle at right,#4200a033,transparent 45%),
+              linear-gradient(120deg,#1c0739,#0a0510);
+            box-shadow: 0 0 25px #4800b033;
         }
 
         .admin-brand {
-            color: #ffdc83;
+            color: #b683ff;
             font-size: 25px;
             font-weight: 1000;
             letter-spacing: 1px;
-            text-shadow: 0 0 15px #dba83e;
+            text-shadow: 0 0 15px #7e3edb;
         }
 
         .admin-subtitle {
-            color: #bba98a;
+            color: #9e8abb;
             font-size: 12px;
             margin-top: 7px;
         }
@@ -2419,8 +2418,8 @@ def admin_dashboard():
         .admin-logout {
             padding: 12px 20px;
             border-radius: 30px;
-            background: linear-gradient(120deg,#850000,#ed2525);
-            border: 1px solid #ffda7a;
+            background: linear-gradient(120deg,#370085,#7725ed);
+            border: 1px solid #b17aff;
             color: white;
             text-decoration: none;
             font-weight: 900;
@@ -2428,13 +2427,13 @@ def admin_dashboard():
         }
 
         .admin-welcome {
-            color: #ffdf8b;
+            color: #bb8bff;
             font-size: 25px;
             margin: 30px 0 7px;
         }
 
         .admin-description {
-            color: #a99b83;
+            color: #9383a9;
             font-size: 13px;
             margin-bottom: 22px;
         }
@@ -2450,18 +2449,18 @@ def admin_dashboard():
             position: relative;
             overflow: hidden;
             padding: 23px 18px;
-            border: 1px solid #bd8b36;
+            border: 1px solid #6d36bd;
             border-radius: 18px;
-            background: linear-gradient(145deg,#490909,#170505);
-            box-shadow: 0 0 20px #a0000025;
+            background: linear-gradient(145deg,#230949,#0c0517);
+            box-shadow: 0 0 20px #4200a025;
         }
 
         .stat:nth-child(2) {
-            background: linear-gradient(145deg,#59400e,#1b1005);
+            background: linear-gradient(145deg,#2d0e59,#0e051b);
         }
 
         .stat:nth-child(3) {
-            background: linear-gradient(145deg,#3c1010,#160505);
+            background: linear-gradient(145deg,#22103c,#0c0516);
         }
 
         .stat-icon {
@@ -2469,7 +2468,7 @@ def admin_dashboard():
         }
 
         .stat p {
-            color: #d5bd91;
+            color: #ad91d5;
             font-size: 11px;
             font-weight: 900;
             letter-spacing: 1px;
@@ -2477,7 +2476,7 @@ def admin_dashboard():
         }
 
         .stat h2 {
-            color: #ffdf80;
+            color: #b480ff;
             font-size: 36px;
             margin: 0;
             font-weight: 1000;
@@ -2486,10 +2485,10 @@ def admin_dashboard():
         .admin-section {
             margin-top: 27px;
             padding: 21px;
-            border: 1px solid #805d2c;
+            border: 1px solid #4e2c80;
             border-radius: 19px;
-            background: linear-gradient(145deg,#1d0808,#100606);
-            box-shadow: 0 0 20px #a000001b;
+            background: linear-gradient(145deg,#11081d,#0a0610);
+            box-shadow: 0 0 20px #4200a01b;
         }
 
         .section-heading {
@@ -2502,15 +2501,15 @@ def admin_dashboard():
         }
 
         .section-heading h2 {
-            color: #ffdf80;
+            color: #b480ff;
             font-size: 20px;
             margin: 0;
         }
 
         .section-count {
-            color: #ffda80;
-            background: #5a300d;
-            border: 1px solid #a87a2c;
+            color: #b480ff;
+            background: #2d0d5a;
+            border: 1px solid #5f2ca8;
             border-radius: 30px;
             padding: 7px 12px;
             font-size: 11px;
@@ -2526,31 +2525,31 @@ def admin_dashboard():
         .request {
             min-width: 0;
             padding: 19px;
-            border: 1px solid #704b27;
+            border: 1px solid #452770;
             border-radius: 16px;
-            background: linear-gradient(145deg,#3a0909,#190606);
+            background: linear-gradient(145deg,#1d093a,#0e0619);
             overflow-wrap: anywhere;
         }
 
         .request h3 {
-            color: #ffe08a;
+            color: #ba8aff;
             font-size: 18px;
             margin: 0 0 14px;
         }
 
         .request p {
-            color: #d6c4a4;
+            color: #b9a4d6;
             font-size: 13px;
             line-height: 1.6;
             margin: 7px 0;
         }
 
         .request strong {
-            color: #ffdc83;
+            color: #b683ff;
         }
 
         .request-amount {
-            color: #ffdc78 !important;
+            color: #af78ff !important;
             font-size: 22px !important;
             font-weight: 1000;
             margin: 13px 0 !important;
@@ -2560,9 +2559,9 @@ def admin_dashboard():
             display: inline-block;
             padding: 6px 11px;
             border-radius: 20px;
-            background: #52380e;
-            border: 1px solid #c29239;
-            color: #ffe18c;
+            background: #2a0e52;
+            border: 1px solid #7139c2;
+            color: #bb8cff;
             font-size: 10px;
             font-weight: 1000;
         }
@@ -2596,15 +2595,15 @@ def admin_dashboard():
         }
 
         .reject {
-            background: linear-gradient(120deg,#890000,#ed2525);
-            box-shadow: 0 0 12px #ed252533;
+            background: linear-gradient(120deg,#380089,#7725ed);
+            box-shadow: 0 0 12px #7725ed33;
         }
 
         .empty-state {
             padding: 25px;
             text-align: center;
-            color: #bba98a;
-            border: 1px dashed #76552c;
+            color: #9e8abb;
+            border: 1px dashed #4a2c76;
             border-radius: 13px;
         }
 
