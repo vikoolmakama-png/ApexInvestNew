@@ -60,6 +60,11 @@ def init_db():
 
     cur.execute("""
         ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS country TEXT NOT NULL DEFAULT 'Nigeria'
+    """)
+
+    cur.execute("""
+        ALTER TABLE users
         ADD COLUMN IF NOT EXISTS referral_code TEXT
     """)
 
@@ -776,6 +781,10 @@ def register():
     if request.method == "POST":
         fullname = request.form.get("fullname", "").strip()
         phone = request.form.get("phone", "").strip()
+        country = request.form.get("country", "Nigeria").strip()
+        if country not in ("Nigeria", "Cameroon"):
+            flash("Please select a valid country.")
+            return redirect("/register")
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         referral_code = request.form.get("referral_code", "").strip().upper()
@@ -814,13 +823,13 @@ def register():
             cur.execute("""
                 INSERT INTO users
                     (fullname, email, phone, username, password,
-                     balance, referral_code, referred_by)
-                VALUES (%s, %s, %s, %s, %s, 2000, %s, %s)
+                     balance, referral_code, referred_by, country)
+                VALUES (%s, %s, %s, %s, %s, 2000, %s, %s, %s)
                 RETURNING id
             """, (
                 fullname, email, phone, username,
                 generate_password_hash(password),
-                referral_code_new, referrer_id
+                referral_code_new, referrer_id, country
             ))
 
             new_user_id = cur.fetchone()[0]
@@ -860,7 +869,8 @@ def register():
     .auth-card h1{text-align:center;color:#c39aff;font-size:30px;margin:20px 0 8px}
     .auth-intro{text-align:center;color:#b7a0d9;line-height:1.7;font-size:14px;margin-bottom:24px}
     .auth-card label{display:block;color:#caadf3;font-size:14px;margin:15px 0 7px}
-    .auth-card input{width:100%;padding:15px;background:#0c0319;border:1px solid #4e2b80;border-radius:10px;color:white;font-size:16px;outline:none}
+    .auth-card input,.auth-card select{width:100%;padding:15px;background:#0c0319;border:1px solid #4e2b80;border-radius:10px;color:white;font-size:16px;outline:none}
+    .auth-card select option{background:#0c0319;color:white}
     .auth-card input:focus{border-color:#ae76ff;box-shadow:0 0 0 2px #ae76ff22}
     .auth-submit{width:100%;margin-top:23px;padding:16px;border:0;border-radius:30px;background:linear-gradient(100deg,#6e23d9,#bb8bff);color:#170531;font-weight:900;font-size:16px;cursor:pointer}
     .auth-bottom{text-align:center;color:#b7a0d9;margin-top:22px;font-size:14px}
@@ -887,6 +897,12 @@ def register():
 
           <label>Phone Number</label>
           <input name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required>
+
+          <label>Select Your Country</label>
+          <select name="country" required>
+            <option value="Nigeria">Nigeria (NGN ₦)</option>
+            <option value="Cameroon">Cameroon (XAF FCFA)</option>
+          </select>
 
           <label>Choose Username</label>
           <input name="username" placeholder="Create a username" autocomplete="username" required>
@@ -998,7 +1014,7 @@ def referrals():
         user_id = session["user_id"]
 
         cur.execute(
-            "SELECT referral_code FROM users WHERE id=%s",
+            "SELECT referral_code, country FROM users WHERE id=%s",
             (user_id,)
         )
         user = cur.fetchone()
@@ -1008,6 +1024,7 @@ def referrals():
             return redirect("/login")
 
         referral_code = user[0]
+        currency = "FCFA" if user[1] == "Cameroon" else "₦"
 
         if not referral_code:
             referral_code = secrets.token_hex(5).upper()
@@ -1136,10 +1153,10 @@ def referrals():
             <div class="card">
                 <h3>Referral Earnings</h3>
                 <div class="stats">
-                    <div class="stat">Level 1 (20%)<strong>₦{{ "%.2f"|format(l1) }}</strong></div>
-                    <div class="stat">Level 2 (3%)<strong>₦{{ "%.2f"|format(l2) }}</strong></div>
-                    <div class="stat">Level 3 (2%)<strong>₦{{ "%.2f"|format(l3) }}</strong></div>
-                    <div class="stat">Total Earnings<strong>₦{{ "%.2f"|format(total) }}</strong></div>
+                    <div class="stat">Level 1 (20%)<strong>{{ currency }}{{ "%.2f"|format(l1) }}</strong></div>
+                    <div class="stat">Level 2 (3%)<strong>{{ currency }}{{ "%.2f"|format(l2) }}</strong></div>
+                    <div class="stat">Level 3 (2%)<strong>{{ currency }}{{ "%.2f"|format(l3) }}</strong></div>
+                    <div class="stat">Total Earnings<strong>{{ currency }}{{ "%.2f"|format(total) }}</strong></div>
                     <div class="stat">Direct Referrals<strong>{{ count }}</strong></div>
                 </div>
                 <p class="muted" style="margin-top:18px;padding:14px;background:#160a28;border-radius:10px;line-height:1.6">
@@ -1189,7 +1206,7 @@ def referrals():
         l2=level2,
         l3=level3,
         total=total,
-        people=referral_list)
+        people=referral_list, currency=currency)
 
     except Exception:
         con.rollback()
@@ -1216,6 +1233,8 @@ def dashboard():
     if not user:
         session.clear()
         return redirect("/login")
+
+    currency = "FCFA" if user.get("country") == "Cameroon" else "{{currency}}"
 
     return render_template_string(STYLE + """
     <style>
@@ -1369,7 +1388,7 @@ def dashboard():
 
       <div class="balance-card">
         <div class="balance-label">YOUR AVAILABLE BALANCE</div>
-        <div class="balance-number">₦{{"{:,.2f}".format(user.balance)}}</div>
+        <div class="balance-number">{{currency}}{{"{:,.2f}".format(user.balance)}}</div>
       </div>
 
       <a class="glow-btn gold" href="https://t.me/Apexinvestsite"
@@ -1400,9 +1419,9 @@ def dashboard():
         ] %}
         <div class="vip-card">
           <div class="vip-name">{{plan[0]}}</div>
-          <div class="vip-price">₦{{"{:,.0f}".format(plan[1])}}</div>
-          <div class="vip-reward">Daily reward: ₦{{"{:,.0f}".format(plan[2])}}</div>
-          <div class="vip-reward">Total shown: ₦{{"{:,.0f}".format(plan[3])}}</div>
+          <div class="vip-price">{{currency}}{{"{:,.0f}".format(plan[1])}}</div>
+          <div class="vip-reward">Daily reward: {{currency}}{{"{:,.0f}".format(plan[2])}}</div>
+          <div class="vip-reward">Total shown: {{currency}}{{"{:,.0f}".format(plan[3])}}</div>
           <p style="color:#bea0e9"></p>
           <form method="POST" action="/activate-plan">
             <input type="hidden" name="plan" value="{{plan[0]}}">
@@ -1413,7 +1432,7 @@ def dashboard():
       </div>
 
     </main>
-    """, user=user)
+    """, user=user, currency=currency)
 
 
 
@@ -1583,6 +1602,10 @@ def daily_rewards():
     message = ""
 
     try:
+        cur.execute("SELECT country FROM users WHERE id=%s", (session["user_id"],))
+        country_row = cur.fetchone()
+        currency = "FCFA" if country_row and country_row["country"] == "Cameroon" else "₦"
+
         cur.execute("""
             CREATE TABLE IF NOT EXISTS daily_reward_claims (
                 id SERIAL PRIMARY KEY,
@@ -1676,7 +1699,7 @@ def daily_rewards():
                         ))
 
                         con.commit()
-                        message = f"Congratulations! ₦{reward:,.2f} has been added to your balance."
+                        message = f"Congratulations! {currency}{reward:,.2f} has been added to your balance."
 
         cur.execute("""
             SELECT id, plan, amount, created_at
@@ -1704,7 +1727,7 @@ def daily_rewards():
           <h1>🎁 Daily Rewards</h1>
           <div style="background:#1b0639;border:1px solid #762fdc;padding:18px;border-radius:14px">
             <p>AVAILABLE BALANCE</p>
-            <h2>₦{{"{:,.2f}".format(balance)}}</h2>
+            <h2>{{currency}}{{"{:,.2f}".format(balance)}}</h2>
           </div>
 
           {% if message %}
@@ -1716,7 +1739,7 @@ def daily_rewards():
           {% for inv in investments %}
           <div style="background:#1b0639;border:1px solid #762fdc;border-radius:15px;padding:20px;margin:15px 0">
             <h2>{{inv.plan}}</h2>
-            <h3>Daily reward: ₦{{"{:,.2f}".format(1500 if inv.plan == "VIP 1" else 3333 if inv.plan == "VIP 2" else 10714 if inv.plan == "VIP 3" else 28571)}}</h3>
+            <h3>Daily reward: {{currency}}{{"{:,.2f}".format(1500 if inv.plan == "VIP 1" else 3333 if inv.plan == "VIP 2" else 10714 if inv.plan == "VIP 3" else 28571)}}</h3>
             <p>One successful claim every 24 hours.</p>
             <form method="POST">
               <input type="hidden" name="investment_id" value="{{inv.id}}">
@@ -1731,14 +1754,14 @@ def daily_rewards():
 
           <h2>Recent Reward Claims</h2>
           {% for claim in claims %}
-            <p>₦{{"{:,.2f}".format(claim.amount)}} — {{claim.status|upper}} — {{claim.created_at}}</p>
+            <p>{{currency}}{{"{:,.2f}".format(claim.amount)}} — {{claim.status|upper}} — {{claim.created_at}}</p>
           {% else %}
             <p>No reward claims yet.</p>
           {% endfor %}
 
           <a href="/dashboard" style="color:#af78ff">← Back to dashboard</a>
         </main>
-        """, investments=investments, claims=claims, balance=balance)
+        """, investments=investments, claims=claims, balance=balance, currency=currency)
 
     except Exception:
         con.rollback()
@@ -1758,6 +1781,10 @@ def my_investments():
     cur = con.cursor(cursor_factory=RealDictCursor)
 
     try:
+        cur.execute("SELECT country FROM users WHERE id=%s", (session["user_id"],))
+        country_row = cur.fetchone()
+        currency = "FCFA" if country_row and country_row["country"] == "Cameroon" else "₦"
+
         cur.execute("""
             SELECT id, plan, amount, status, created_at
             FROM investments
@@ -1782,7 +1809,7 @@ def my_investments():
                 <h2 style="color:#af78ff">{{ inv.plan }}</h2>
 
                 <p>Amount paid:
-                    <strong>₦{{ "{:,.2f}".format(inv.amount) }}</strong>
+                    <strong>{{currency}}{{ "{:,.2f}".format(inv.amount) }}</strong>
                 </p>
 
                 <p>Activation date: {{ inv.created_at }}</p>
@@ -1810,7 +1837,7 @@ def my_investments():
                 ← Back to Dashboard
             </a>
         </main>
-        """, investments=investments)
+        """, investments=investments, currency=currency)
 
     except Exception:
         app.logger.exception("My investments page error")
@@ -1830,7 +1857,7 @@ def withdraw():
     cur = con.cursor()
     try:
         cur.execute(
-            "SELECT is_banned FROM users WHERE id=%s",
+            "SELECT is_banned, country FROM users WHERE id=%s",
             (session["user_id"],)
         )
         account = cur.fetchone()
@@ -1847,6 +1874,9 @@ def withdraw():
     finally:
         cur.close()
         con.close()
+
+    country = account[1] or "Nigeria"
+    currency = "FCFA" if country == "Cameroon" else "₦"
 
     if not withdrawals_open:
         return render_template_string(
@@ -1868,7 +1898,7 @@ def withdraw():
             if not amount.is_finite() or amount < Decimal("1000"):
                 raise ValueError()
         except (InvalidOperation, ValueError):
-            message = "Minimum withdrawal is ₦1,000. Enter a valid amount."
+            message = f"Minimum withdrawal is {currency}1,000. Enter a valid amount."
 
         if not message and (
             not bank or not account_name
@@ -1890,7 +1920,7 @@ def withdraw():
                 if not row:
                     message = "Account not found. Please login again."
                 elif not row[1]:
-                    message = "Activate a plan first to unlock your ₦400 welcome bonus."
+                    message = f"Activate a plan first to unlock your {currency}400 welcome bonus."
                 else:
                     balance = Decimal(str(row[0] or 0))
 
@@ -1927,9 +1957,9 @@ def withdraw():
                             con.commit()
                             success = True
                             message = (
-                                f"Request submitted! Requested: ₦{amount:,.2f} | "
-                                f"10% fee: ₦{fee_amount:,.2f} | "
-                                f"You will receive: ₦{payable_amount:,.2f}. "
+                                f"Request submitted! Requested: {currency}{amount:,.2f} | "
+                                f"10% fee: {currency}{fee_amount:,.2f} | "
+                                f"You will receive: {currency}{payable_amount:,.2f}. "
                                 "Awaiting admin approval."
                             )
 
@@ -2023,7 +2053,7 @@ def withdraw():
 
         <div class="withdraw-min">
           MINIMUM WITHDRAWAL<br>
-          <span style="font-size:27px">₦1,000</span><br>
+          <span style="font-size:27px">{{currency}}1,000</span><br>
           Applies to VIP 1 and VIP 2
         </div>
 
@@ -2045,9 +2075,9 @@ def withdraw():
                  pattern="[0-9]{6,20}" maxlength="20"
                  placeholder="Enter account number" required>
 
-          <label>Withdrawal Amount (₦)</label>
+          <label>Withdrawal Amount ({{currency}})</label>
           <input name="amount" type="number" min="1000" step="0.01"
-                 placeholder="Minimum ₦1,000" required>
+                 placeholder="Minimum {{currency}}1,000" required>
 
           <button class="withdraw-submit" type="submit">
             SUBMIT WITHDRAWAL REQUEST →
@@ -2059,7 +2089,7 @@ def withdraw():
         </a>
       </div>
     </main>
-    """, message=message, success=success)
+    """, message=message, success=success, currency=currency)
 
 
 
@@ -2067,6 +2097,19 @@ def withdraw():
 def deposit():
     if not session.get("user_id"):
         return redirect("/login")
+
+    con = db()
+    cur = con.cursor()
+    cur.execute("SELECT country FROM users WHERE id=%s", (session["user_id"],))
+    country_row = cur.fetchone()
+    cur.close()
+    con.close()
+
+    country = country_row[0] if country_row and country_row[0] else "Nigeria"
+    currency = "FCFA" if country == "Cameroon" else "₦"
+    payment_method = "MTN MoMo" if country == "Cameroon" else "OPay"
+    payment_name = "RICHELLE NADIA NJOUTSOP" if country == "Cameroon" else "CHIDERE MUORAH"
+    payment_number = "680265974" if country == "Cameroon" else "6157389257"
 
     message = ""
 
@@ -2081,7 +2124,7 @@ def deposit():
             if not amount.is_finite() or amount < Decimal("4500"):
                 raise ValueError()
         except (InvalidOperation, ValueError):
-            message = "Minimum deposit is ₦4,500. Enter a valid amount."
+            message = f"Minimum deposit is {currency}4,500. Enter a valid amount."
         else:
             if not sender:
                 message = "Enter the sender's name."
@@ -2152,11 +2195,11 @@ def deposit():
 
         <div class="account-box">
           <p>PAYMENT METHOD</p>
-          <h2 style="color:#b480ff;margin:5px 0">OPay</h2>
+          <h2 style="color:#b480ff;margin:5px 0">{{payment_method}}</h2>
           <p>ACCOUNT NAME</p>
-          <strong>CHIDERE MUORAH</strong>
+          <strong>{{payment_name}}</strong>
           <p>ACCOUNT NUMBER</p>
-          <div class="account-number">6157389257</div>
+          <div class="account-number">{{payment_number}}</div>
           <p style="font-size:13px">Please confirm the account details before transferring.</p>
         </div>
 
@@ -2169,9 +2212,9 @@ def deposit():
           <input name="sender_name" placeholder="Name used to make payment"
                  maxlength="100" required>
 
-          <label>Amount Sent (₦)</label>
+          <label>Amount Sent ({{currency}})</label>
           <input name="amount" type="number" min="4500" step="0.01"
-                 placeholder="Minimum ₦4,500" required>
+                 placeholder="Minimum {{currency}}4,500" required>
 
           <button class="deposit-submit" type="submit">
             SUBMIT DEPOSIT →
@@ -2181,7 +2224,7 @@ def deposit():
         <a class="deposit-back" href="/dashboard">← Back to Dashboard</a>
       </div>
     </main>
-    """, message=message)
+    """, message=message, currency=currency, payment_method=payment_method, payment_name=payment_name, payment_number=payment_number)
 
 
 
@@ -2194,6 +2237,9 @@ def history():
     cur = con.cursor(cursor_factory=RealDictCursor)
 
     try:
+        cur.execute("SELECT country FROM users WHERE id=%s", (session["user_id"],))
+        country_row = cur.fetchone()
+        currency = "FCFA" if country_row and country_row["country"] == "Cameroon" else "₦"
         cur.execute("""
             SELECT 'Deposit' AS activity, amount, status, created_at,
                    sender_name AS details
@@ -2232,7 +2278,7 @@ def history():
           {% for item in records %}
           <div style="background:#1b0639;border:1px solid #762fdc;border-radius:13px;padding:17px;margin:13px 0">
             <h3>{{item.activity}}</h3>
-            <p>Amount: ₦{{"{:,.2f}".format(item.amount)}}</p>
+            <p>Amount: {{currency}}{{"{:,.2f}".format(item.amount)}}</p>
             <p>Details: {{item.details}}</p>
             <p>Status: <strong>{{item.status|upper}}</strong></p>
             <small>{{item.created_at}}</small>
@@ -2243,7 +2289,7 @@ def history():
 
           <a href="/dashboard" style="color:#af78ff">← Back to dashboard</a>
         </main>
-        """, records=records)
+        """, records=records, currency=currency)
 
     except Exception:
         app.logger.exception("History page error")
@@ -2354,7 +2400,7 @@ def admin_dashboard():
 
         cur.execute("""
             SELECT d.id, d.sender_name, d.amount, d.status,
-                   d.created_at, u.username, u.fullname
+                   d.created_at, u.username, u.fullname, u.country
             FROM deposit_requests d
             JOIN users u ON u.id=d.user_id
             ORDER BY d.created_at DESC
@@ -2366,7 +2412,7 @@ def admin_dashboard():
             SELECT w.id, w.bank_name, w.account_name,
                    w.account_number, w.amount, w.fee_amount,
                    w.payable_amount, w.status,
-                   w.created_at, u.username, u.fullname
+                   w.created_at, u.username, u.fullname, u.country
             FROM withdrawals w
             JOIN users u ON u.id=w.user_id
             ORDER BY w.created_at DESC
@@ -2735,7 +2781,7 @@ def admin_dashboard():
                 <h3>👤 {{d.fullname}}</h3>
                 <p><strong>Username:</strong> {{d.username}}</p>
                 <p><strong>Sender name:</strong> {{d.sender_name}}</p>
-                <p class="request-amount">₦{{"{:,.2f}".format(d.amount)}}</p>
+                <p class="request-amount">{{"FCFA" if d.country == "Cameroon" else "₦"}}{{"{:,.2f}".format(d.amount)}}</p>
                 <p><strong>Date:</strong> {{d.created_at}}</p>
                 <p><strong>Status:</strong> <span class="status">{{d.status|upper}}</span></p>
 
@@ -2777,9 +2823,9 @@ def admin_dashboard():
                 <p><strong>Bank:</strong> {{w.bank_name}}</p>
                 <p><strong>Account name:</strong> {{w.account_name}}</p>
                 <p><strong>Account number:</strong> {{w.account_number}}</p>
-                <p><strong>Requested:</strong> ₦{{"{:,.2f}".format(w.amount)}}</p>
-                <p><strong>10% fee:</strong> ₦{{"{:,.2f}".format(w.fee_amount)}}</p>
-                <p class="request-amount"><strong>Amount to pay:</strong> ₦{{"{:,.2f}".format(w.payable_amount)}}</p>
+                <p><strong>Requested:</strong> {{"FCFA" if w.country == "Cameroon" else "₦"}}{{"{:,.2f}".format(w.amount)}}</p>
+                <p><strong>10% fee:</strong> {{"FCFA" if w.country == "Cameroon" else "₦"}}{{"{:,.2f}".format(w.fee_amount)}}</p>
+                <p class="request-amount"><strong>Amount to pay:</strong> {{"FCFA" if w.country == "Cameroon" else "₦"}}{{"{:,.2f}".format(w.payable_amount)}}</p>
                 <p><strong>Date:</strong> {{w.created_at}}</p>
                 <p><strong>Status:</strong> <span class="status">{{w.status|upper}}</span></p>
 
