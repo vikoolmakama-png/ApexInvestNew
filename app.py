@@ -768,6 +768,11 @@ def home():
 
 @app.route("/register", methods=["GET","POST"])
 def register():
+    if request.method == "GET":
+        incoming_ref = request.args.get("ref", "").strip().upper()
+        if incoming_ref:
+            session["pending_referral_code"] = incoming_ref
+
     if request.method == "POST":
         fullname = request.form.get("fullname", "").strip()
         phone = request.form.get("phone", "").strip()
@@ -777,7 +782,10 @@ def register():
             return redirect("/register")
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        referral_code = request.form.get("referral_code", "").strip().upper()
+        referral_code = (
+            request.form.get("referral_code", "").strip().upper()
+            or session.get("pending_referral_code", "")
+        )
 
         if not all([fullname, phone, username, password]):
             flash("Complete all registration fields.")
@@ -837,6 +845,7 @@ def register():
             """, (new_user_id, "Welcome Bonus", 500 if country == "Nigeria" else 2000, "completed"))
 
             con.commit()
+            session.pop("pending_referral_code", None)
             flash("Account created successfully. Your referral code is " +
                   referral_code_new + ". Please login.")
             return redirect("/login")
@@ -902,7 +911,7 @@ def register():
           <input name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
 
           <label>Referral Code (optional)</label>
-          <input name="referral_code" value="{{ request.args.get('ref', '')|e }}" placeholder="Enter your friend's referral code" autocomplete="off">
+          <input name="referral_code" value="{{ (request.args.get('ref') or session.get('pending_referral_code', ''))|e }}" placeholder="Enter your friend's referral code" autocomplete="off">
 
           <button class="auth-submit" type="submit">CREATE MY ACCOUNT →</button>
         </form>
