@@ -752,7 +752,7 @@ def home():
         </div>
 
         <div class="withdrawal-notice">
-          MINIMUM WITHDRAWAL: ₦1,000
+          MINIMUM WITHDRAWAL: ₦1,500
         </div>
 
       </section>
@@ -814,11 +814,12 @@ def register():
                 INSERT INTO users
                     (fullname, email, phone, username, password,
                      balance, referral_code, referred_by, country)
-                VALUES (%s, %s, %s, %s, %s, 2000, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
             """, (
                 fullname, email, phone, username,
                 generate_password_hash(password),
+                500 if country == "Nigeria" else 2000,
                 referral_code_new, referrer_id, country
             ))
 
@@ -833,7 +834,7 @@ def register():
             cur.execute("""
                 INSERT INTO transactions(user_id, type, amount, status)
                 VALUES(%s, %s, %s, %s)
-            """, (new_user_id, "Welcome Bonus", 2000, "completed"))
+            """, (new_user_id, "Welcome Bonus", 500 if country == "Nigeria" else 2000, "completed"))
 
             con.commit()
             flash("Account created successfully. Your referral code is " +
@@ -1867,6 +1868,7 @@ def withdraw():
 
     country = account[1] or "Nigeria"
     currency = "FCFA" if country == "Cameroon" else "₦"
+    minimum_withdrawal = 1000 if country == "Cameroon" else 1500
 
     if not withdrawals_open:
         return render_template_string(
@@ -1885,10 +1887,10 @@ def withdraw():
         try:
             from decimal import Decimal, InvalidOperation
             amount = Decimal(amount_text)
-            if not amount.is_finite() or amount < Decimal("1000"):
+            if not amount.is_finite() or amount < Decimal(str(minimum_withdrawal)):
                 raise ValueError()
         except (InvalidOperation, ValueError):
-            message = f"Minimum withdrawal is {currency}1,000. Enter a valid amount."
+            message = f"Minimum withdrawal is {currency}{minimum_withdrawal:,}. Enter a valid amount."
 
         if not message and (
             not bank or not account_name
@@ -2043,7 +2045,7 @@ def withdraw():
 
         <div class="withdraw-min">
           MINIMUM WITHDRAWAL<br>
-          <span style="font-size:27px">{{currency}}1,000</span><br>
+          <span style="font-size:27px">{{currency}}{{"{:,}".format(minimum_withdrawal)}}</span><br>
           Applies to VIP 1 and VIP 2
         </div>
 
@@ -2066,8 +2068,8 @@ def withdraw():
                  placeholder="Enter account number" required>
 
           <label>Withdrawal Amount ({{currency}})</label>
-          <input name="amount" type="number" min="1000" step="0.01"
-                 placeholder="Minimum {{currency}}1,000" required>
+          <input name="amount" type="number" min="{{minimum_withdrawal}}" step="0.01"
+                 placeholder="Minimum {{currency}}{{minimum_withdrawal}}" required>
 
           <button class="withdraw-submit" type="submit">
             SUBMIT WITHDRAWAL REQUEST →
@@ -2079,7 +2081,7 @@ def withdraw():
         </a>
       </div>
     </main>
-    """, message=message, success=success, currency=currency)
+    """, message=message, success=success, currency=currency, minimum_withdrawal=minimum_withdrawal)
 
 
 
