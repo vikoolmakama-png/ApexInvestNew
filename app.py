@@ -827,7 +827,7 @@ def register():
             """, (
                 fullname, email, phone, username,
                 generate_password_hash(password),
-                500 if country == "Nigeria" else 2000,
+                500 if country in ("Nigeria", "Cameroon") else 2000,
                 referral_code_new, referrer_id, country
             ))
 
@@ -842,7 +842,7 @@ def register():
             cur.execute("""
                 INSERT INTO transactions(user_id, type, amount, status)
                 VALUES(%s, %s, %s, %s)
-            """, (new_user_id, "Welcome Bonus", 500 if country == "Nigeria" else 2000, "completed"))
+            """, (new_user_id, "Welcome Bonus", 500 if country in ("Nigeria", "Cameroon") else 2000, "completed"))
 
             con.commit()
             session.pop("pending_referral_code", None)
@@ -1877,7 +1877,7 @@ def withdraw():
 
     country = account[1] or "Nigeria"
     currency = "FCFA" if country == "Cameroon" else "₦"
-    minimum_withdrawal = 1000 if country == "Cameroon" else 1500
+    minimum_withdrawal = 1500 if country == "Cameroon" else 1500
 
     if not withdrawals_open:
         return render_template_string(
