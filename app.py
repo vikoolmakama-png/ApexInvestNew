@@ -2101,6 +2101,200 @@ def deposit():
     payment_name = "RICHELLE NADIA NJOUTSOP" if country == "Cameroon" else "CHIDERE MUORAH"
     payment_number = "680265974" if country == "Cameroon" else "6157389257"
 
+    # Cameroon-only three-step MTN MoMo deposit flow
+    if country == "Cameroon":
+        from decimal import Decimal, InvalidOperation
+
+        step = request.args.get("step", "amount")
+        error = ""
+
+        if request.method == "POST":
+            action = request.form.get("action", "")
+
+            if action == "continue":
+                try:
+                    amount = Decimal(request.form.get("amount", ""))
+                    if not amount.is_finite() or amount < Decimal("4500") or amount != amount.to_integral_value():
+                        raise ValueError()
+                    session["cameroon_deposit_amount"] = str(amount)
+                    return redirect("/deposit?step=sender")
+                except (InvalidOperation, ValueError):
+                    error = "Minimum deposit is FCFA 4,500. Enter a valid whole amount."
+                    step = "amount"
+
+            elif action == "save_sender":
+                sender = request.form.get("sender_number", "").strip()
+                clean_sender = sender.replace("+", "")
+
+                if not clean_sender.isdigit() or not 8 <= len(clean_sender) <= 15:
+                    error = "Enter a valid sending MoMo phone number."
+                    step = "sender"
+                else:
+                    session["cameroon_sender_number"] = sender
+                    return redirect("/deposit?step=code")
+
+            elif action == "pay":
+                saved_amount = session.get("cameroon_deposit_amount", "")
+                sender = session.get("cameroon_sender_number", "").strip()
+                clean_sender = sender.replace("+", "")
+
+                try:
+                    amount = Decimal(saved_amount)
+                    if not amount.is_finite() or amount < Decimal("4500"):
+                        raise ValueError()
+                except (InvalidOperation, ValueError):
+                    session.pop("cameroon_deposit_amount", None)
+                    return redirect("/deposit")
+
+                if not clean_sender.isdigit() or not 8 <= len(clean_sender) <= 15:
+                    error = "Enter a valid sending MoMo phone number."
+                    step = "payment"
+                else:
+                    con = db()
+                    cur = con.cursor()
+                    try:
+                        cur.execute("""
+                            INSERT INTO deposit_requests
+                            (user_id, sender_name, amount, status)
+                            VALUES (%s, %s, %s, 'pending')
+                        """, (session["user_id"], sender, amount))
+                        con.commit()
+                        session.pop("cameroon_deposit_amount", None)
+                        session.pop("cameroon_sender_number", None)
+                        return render_template_string(STYLE + """
+                        <main style="max-width:500px;margin:45px auto;padding:25px;background:#170530;border:2px solid #8643e6;border-radius:20px;text-align:center;color:white">
+                          <h1 style="color:#b480ff">Deposit Submitted</h1>
+                          <p>Your FCFA{{ amount }} deposit request has been submitted.</p>
+                          <p>Awaiting admin verification.</p>
+                          <a href="/dashboard" style="color:#b480ff">Back to Dashboard</a>
+                        </main>
+                        """, amount=f"{amount:,.0f}")
+                    except Exception:
+                        con.rollback()
+                        raise
+                    finally:
+                        cur.close()
+                        con.close()
+
+        saved_amount = session.get("cameroon_deposit_amount", "")
+        try:
+            display_amount = Decimal(saved_amount) if saved_amount else Decimal("0")
+        except InvalidOperation:
+            display_amount = Decimal("0")
+
+        return render_template_string(STYLE + """
+        <style>
+        .deposit-page{max-width:540px;margin:30px auto;padding:18px 14px 45px}
+        .deposit-card{background:linear-gradient(145deg,#320771,#0f0321);border:2px solid #8643e6;border-radius:22px;padding:25px 20px;box-shadow:0 0 18px #7e25ff44}
+        .deposit-card h1{text-align:center;color:#b480ff}
+        .account-box{background:#170530;border:1px solid #7d3dd9;border-radius:15px;padding:19px;margin:20px 0}
+        .account-box p{color:#bea0e8;margin:12px 0}
+        .account-box strong{color:#b480ff}
+        .account-number{font-size:25px;font-weight:900;color:white;overflow-wrap:anywhere}
+        .deposit-card label{display:block;color:#c7a0ff;margin:17px 0 8px}
+        .deposit-card input{box-sizing:border-box;width:100%;padding:15px;border-radius:10px;border:1px solid #6b36b8;background:#0c0319;color:white;font-size:16px}
+        .deposit-submit{width:100%;padding:16px;margin-top:23px;border:1px solid #bb8bff;border-radius:30px;background:linear-gradient(100deg,#4500a9,#7d2bf2);color:white;font-weight:900;font-size:16px}
+        .deposit-message{background:#220947;color:#ffd0d0;padding:13px;border-radius:10px;margin:15px 0}
+        .copy-button{width:100%;padding:13px;border:1px solid #bb8bff;border-radius:12px;background:#35106a;color:white;font-weight:bold;margin-top:12px}
+        </style>
+
+        <main class="deposit-page">
+          <div class="deposit-card">
+            {% if step == "amount" %}
+              <h1>Step 1: Enter Amount</h1>
+              <p style="text-align:center;color:#bea0e9">Choose how much you want to deposit.</p>
+              {% if error %}<div class="deposit-message">{{error}}</div>{% endif %}
+              <form method="POST">
+                <input type="hidden" name="action" value="continue">
+                <label>Deposit Amount (FCFA)</label>
+                <input name="amount" type="number" min="4500" step="1" placeholder="Minimum FCFA 4,500" required>
+                <button class="deposit-submit">CONTINUE →</button>
+              </form>
+
+            {% elif step == "sender" and display_amount >= 4500 %}
+              <h1>Step 2: Your MoMo Number</h1>
+              <p style="text-align:center;color:#bea0e9">Enter the MTN MoMo number you will use to send the money.</p>
+              {% if error %}<div class="deposit-message">{{error}}</div>{% endif %}
+              <div class="account-box">
+                <p>DEPOSIT AMOUNT</p>
+                <div class="account-number">FCFA {{ "{:,.0f}".format(display_amount) }}</div>
+              </div>
+              <form method="POST">
+                <input type="hidden" name="action" value="save_sender">
+                <label>Your sending MTN MoMo number</label>
+                <input name="sender_number" type="tel" inputmode="tel" maxlength="16" placeholder="Enter your MoMo number" required>
+                <button class="deposit-submit">CONTINUE →</button>
+              </form>
+
+            {% elif step == "code" and display_amount >= 4500 and session.get("cameroon_sender_number") %}
+              <style>
+                .code-page{text-align:center;padding:15px 5px}
+                .code-badge{display:inline-block;padding:8px 17px;border-radius:30px;background:#351064;color:#d7baff;font-size:12px;font-weight:800;letter-spacing:2px}
+                .code-title{font-size:27px;color:#fff;margin:20px 0 8px}
+                .code-subtitle{color:#c4a9e9;font-size:14px;line-height:1.7}
+                .ussd-card{margin:28px 0;padding:25px 15px;background:linear-gradient(145deg,#321064,#17052e);border:1px solid #a66aff;border-radius:22px;box-shadow:0 0 25px #8c39ff33}
+                .ussd-label{font-size:12px;color:#c9a5ff;letter-spacing:2px;font-weight:800}
+                .ussd-code{display:block;background:linear-gradient(135deg,#090016,#29104b);border:2px solid #b477ff;border-radius:16px;padding:22px 12px;margin:22px 0;color:#ffffff;font-family:monospace;font-size:clamp(21px,6vw,30px);font-weight:900;letter-spacing:1.5px;line-height:1.6;overflow-wrap:anywhere;box-shadow:0 0 12px #a64dff88,inset 0 0 18px #8b35ff22;text-shadow:0 0 12px #c18aff}
+                .copy-button{width:100%;padding:17px;border:0;border-radius:14px;background:linear-gradient(100deg,#a65cff,#6d25df);color:white;font-weight:900;font-size:15px;box-shadow:0 7px 20px #792de655}
+                .payment-note{padding:16px;background:#210b40;border:1px solid #63339a;border-radius:15px;color:#d4b9f5;font-size:13px;line-height:1.7}
+                .pay-button{width:100%;padding:17px;margin-top:22px;border:0;border-radius:30px;background:linear-gradient(100deg,#18a66a,#087c4c);color:white;font-weight:900;font-size:17px}
+              </style>
+
+              <div class="code-page">
+                <div class="code-badge">MTN MOMO PAYMENT</div>
+                <h1 class="code-title">Your Payment Code</h1>
+                <p class="code-subtitle">Copy the code below and use it to complete your MoMo payment.</p>
+
+                <div class="ussd-card">
+                  <div class="ussd-label">YOUR USSD CODE</div>
+                  <div class="ussd-code" id="paymentCode">*126*9*680265974*{{ "{:.0f}".format(display_amount) }}#</div>
+                  <button type="button" class="copy-button" onclick="copyPaymentCode()">COPY PAYMENT CODE</button>
+                  <p id="copyStatus" style="color:#c9a5ff;font-size:13px;margin-bottom:0"></p>
+                </div>
+
+                <div class="payment-note">
+                  After completing your payment, return here and press <strong>I HAVE PAID</strong>.
+                  Your deposit request will be sent to the admin for verification.
+                </div>
+
+                <form method="POST">
+                  <input type="hidden" name="action" value="pay">
+                  <button class="pay-button">I HAVE PAID ✓</button>
+                </form>
+              </div>
+
+            {% else %}
+              <h1>Deposit Session Expired</h1>
+              <p style="color:#bea0e9;text-align:center">Please enter your deposit amount again.</p>
+              <a href="/deposit" style="color:#b480ff">Start Again</a>
+            {% endif %}
+            <a href="/dashboard" style="display:block;text-align:center;margin-top:22px;color:#b480ff">← Back to Dashboard</a>
+          </div>
+        </main>
+
+        <script>
+        function copyPaymentCode() {
+            const code = document.getElementById("paymentCode").textContent.trim();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(() => {
+                    document.getElementById("copyStatus").textContent = "Payment code copied!";
+                }).catch(() => fallbackCopy(code));
+            } else {
+                fallbackCopy(code);
+            }
+        }
+        function fallbackCopy(code) {
+            const field = document.createElement("textarea");
+            field.value = code;
+            document.body.appendChild(field);
+            field.select();
+            document.execCommand("copy");
+            field.remove();
+            document.getElementById("copyStatus").textContent = "Payment code copied!";
+        }
+        </script>
+        """, step=step, error=error, display_amount=display_amount)
+
     message = ""
 
     if request.method == "POST":
@@ -2116,10 +2310,15 @@ def deposit():
         except (InvalidOperation, ValueError):
             message = f"Minimum deposit is {currency}4,500. Enter a valid amount."
         else:
-            if not sender:
+            if country == "Cameroon" and (
+                not sender.replace("+", "").isdigit()
+                or not 8 <= len(sender.replace("+", "")) <= 15
+            ):
+                message = "Enter a valid sending MoMo phone number."
+            elif not sender:
                 message = "Enter the sender's name."
             elif len(sender) > 100:
-                message = "Sender name is too long."
+                message = "Sender details are too long."
             else:
                 con = db()
                 cur = con.cursor()
@@ -2198,23 +2397,57 @@ def deposit():
         {% endif %}
 
         <form method="POST">
-          <label>Sender's Name</label>
-          <input name="sender_name" placeholder="Name used to make payment"
-                 maxlength="100" required>
+          {% if country == "Cameroon" %}
+            <label>Your MTN MoMo Number</label>
+            <input name="sender_name" type="tel" inputmode="tel"
+                   placeholder="Enter the number you will pay from"
+                   maxlength="16" required>
+          {% else %}
+            <label>Sender's Name</label>
+            <input name="sender_name" placeholder="Name used to make payment"
+                   maxlength="100" required>
+          {% endif %}
 
-          <label>Amount Sent ({{currency}})</label>
-          <input name="amount" type="number" min="4500" step="0.01"
+          <label>Amount to Deposit ({{currency}})</label>
+          <input id="depositAmount" name="amount" type="number"
+                 min="4500" step="1"
                  placeholder="Minimum {{currency}}4,500" required>
 
-          <button class="deposit-submit" type="submit">
-            SUBMIT DEPOSIT →
-          </button>
+          {% if country == "Cameroon" %}
+            <div class="account-box">
+              <p>YOUR PAYMENT USSD CODE</p>
+              <div id="ussdCode" class="account-number">
+                *126*9*680265974*4500#
+              </div>
+              <p>Enter your amount above. The code updates automatically.</p>
+            </div>
+            <button class="deposit-submit" type="submit">
+              I HAVE DEPOSITED →
+            </button>
+          {% else %}
+            <button class="deposit-submit" type="submit">
+              SUBMIT DEPOSIT →
+            </button>
+          {% endif %}
         </form>
 
         <a class="deposit-back" href="/dashboard">← Back to Dashboard</a>
       </div>
     </main>
-    """, message=message, currency=currency, payment_method=payment_method, payment_name=payment_name, payment_number=payment_number)
+    {% if country == "Cameroon" %}
+    <script>
+    const amountInput = document.getElementById("depositAmount");
+    const ussdCode = document.getElementById("ussdCode");
+
+    amountInput.addEventListener("input", function () {
+        const amount = this.value;
+        ussdCode.textContent = amount && Number(amount) >= 4500
+            ? "*126*9*680265974*" + amount + "#"
+            : "*126*9*680265974*AMOUNT#";
+    });
+    </script>
+    {% endif %}
+    """, message=message, currency=currency, payment_method=payment_method, payment_name=payment_name, payment_number=payment_number, country=country)
 
 
 
@@ -2770,7 +3003,11 @@ def admin_dashboard():
               <div class="request">
                 <h3>👤 {{d.fullname}}</h3>
                 <p><strong>Username:</strong> {{d.username}}</p>
+                {% if d.country == "Cameroon" %}
+                <p><strong>Customer MTN MoMo Number:</strong> <span style="color:#22c55e;font-weight:800;font-size:17px">{{d.sender_name}}</span></p>
+                {% else %}
                 <p><strong>Sender name:</strong> {{d.sender_name}}</p>
+                {% endif %}
                 <p class="request-amount">{{"FCFA" if d.country == "Cameroon" else "₦"}}{{"{:,.2f}".format(d.amount)}}</p>
                 <p><strong>Date:</strong> {{d.created_at}}</p>
                 <p><strong>Status:</strong> <span class="status">{{d.status|upper}}</span></p>
