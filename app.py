@@ -717,7 +717,56 @@ def home():
       </section>
 
 
-      <div class="trust-strip">
+      
+<section id="apex-live-activity" style="max-width:1000px;margin:35px auto;padding:25px 16px;background:#10051f;border:1px solid #7040a5;border-radius:20px">
+<h2 style="text-align:center;color:#c39aff">Deposit &amp; Withdrawal Activity</h2>
+<p style="text-align:center;color:#ffcf70;font-size:11px">DEMO — SIMULATED TRANSACTIONS</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div><h3 style="color:#42e6a4;text-align:center">↑ Deposits</h3><div id="apex-deposit-feed" style="height:390px;overflow:hidden"></div></div>
+<div><h3 style="color:#ff8c9c;text-align:center">↓ Withdrawals</h3><div id="apex-withdraw-feed" style="height:390px;overflow:hidden"></div></div>
+</div></section>
+<style>
+.apex-row{padding:12px 8px;margin:8px 0;background:#211333;border:1px solid #49305e;border-radius:10px;color:white;font-size:12px}
+.apex-row small{display:block;color:#bda9d5;margin:5px 0}
+</style>
+<script>
+(()=>{
+const people=[
+["Chinedu Okafor","Nigeria","₦"],["Amina Yusuf","Nigeria","₦"],
+["Emmanuel Adeyemi","Nigeria","₦"],["Blessing Eze","Nigeria","₦"],
+["Ibrahim Musa","Nigeria","₦"],["Chioma Nwosu","Nigeria","₦"],
+["David Ojo","Nigeria","₦"],["Fatima Bello","Nigeria","₦"],
+["Samuel Okoro","Nigeria","₦"],["Grace Umeh","Nigeria","₦"],
+["Daniel Ibrahim","Nigeria","₦"],["Esther Johnson","Nigeria","₦"],
+["Jean Patrick","Cameroon","FCFA "],["Marie Claire","Cameroon","FCFA "],
+["Pauline Tchoumi","Cameroon","FCFA "],["Emmanuel Fokam","Cameroon","FCFA "],
+["Brenda Ngono","Cameroon","FCFA "],["Samuel Talla","Cameroon","FCFA "],
+["Carine Mballa","Cameroon","FCFA "],["Daniel Ngu","Cameroon","FCFA "],
+["Esther Abena","Cameroon","FCFA "],["Kevin Fotso","Cameroon","FCFA "]
+];
+const amounts=[1500,2000,3000,4500,5000,7500,10000,12000,15000,20000,25000,30000,45000,50000,75000,100000];
+function row(type){
+const person=people[Math.floor(Math.random()*people.length)];
+const amount=amounts[Math.floor(Math.random()*amounts.length)];
+const el=document.createElement("div");
+el.className="apex-row";
+el.innerHTML="<strong>"+person[0]+"</strong><small>"+person[1]+" · Demo "+type+"</small><b style='color:"+(type==="Deposit"?"#42e6a4":"#ff8c9c")+"'>"+person[2]+amount.toLocaleString()+"</b>";
+return el;
+}
+function start(id,type){
+const box=document.getElementById(id);
+for(let i=0;i<7;i++)box.appendChild(row(type));
+setInterval(()=>{
+box.insertBefore(row(type),box.firstChild);
+while(box.children.length>8)box.lastChild.remove();
+},2600);
+}
+start("apex-deposit-feed","Deposit");
+start("apex-withdraw-feed","Withdrawal");
+})();
+</script>
+
+<div class="trust-strip">
         <div class="trust-item"><strong>01</strong><span>Simple Registration</span></div>
         <div class="trust-item"><strong>02</strong><span>Account Monitoring</span></div>
         <div class="trust-item"><strong>03</strong><span>Investment Information</span></div>
@@ -2119,9 +2168,9 @@ def deposit():
 
     country = country_row[0] if country_row and country_row[0] else "Nigeria"
     currency = "FCFA" if country == "Cameroon" else "₦"
-    payment_method = "MTN MoMo" if country == "Cameroon" else "OPay"
-    payment_name = "RICHELLE NADIA NJOUTSOP" if country == "Cameroon" else "CHIDERE MUORAH"
-    payment_number = "680265974" if country == "Cameroon" else "6157389257"
+    payment_method = "MTN MoMo" if country == "Cameroon" else "Moniepoint MFB"
+    payment_name = "RICHELLE NADIA NJOUTSOP" if country == "Cameroon" else "9raven Enterprises"
+    payment_number = "680265974" if country == "Cameroon" else "5351723663"
 
     # Cameroon-only three-step MTN MoMo deposit flow
     if country == "Cameroon":
