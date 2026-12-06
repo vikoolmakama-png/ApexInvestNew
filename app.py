@@ -3128,10 +3128,16 @@ def admin_action():
     try:
         table = "deposit_requests" if kind == "deposit" else "withdrawals"
 
-        cur.execute(
-            f"SELECT id, user_id, amount, status, payable_amount FROM {table} WHERE id=%s FOR UPDATE",
-            (request_id,)
-        )
+        if kind == "deposit":
+            cur.execute(
+                "SELECT id, user_id, amount, status FROM deposit_requests WHERE id=%s FOR UPDATE",
+                (request_id,)
+            )
+        else:
+            cur.execute(
+                "SELECT id, user_id, amount, status, payable_amount FROM withdrawals WHERE id=%s FOR UPDATE",
+                (request_id,)
+            )
         item = cur.fetchone()
 
         if not item or item[3] != "pending":
