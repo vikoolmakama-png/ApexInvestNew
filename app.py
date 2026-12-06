@@ -846,9 +846,10 @@ def register():
 
             con.commit()
             session.pop("pending_referral_code", None)
+            session["telegram_next"] = "/login"
             flash("Account created successfully. Your referral code is " +
                   referral_code_new + ". Please login.")
-            return redirect("/login")
+            return redirect("/telegram-update")
 
         except psycopg2.IntegrityError:
             con.rollback()
@@ -925,6 +926,31 @@ def register():
     """)
 
 
+
+@app.route("/telegram-update")
+def telegram_update():
+    next_page = session.get("telegram_next", "/login")
+    if next_page not in ("/login", "/dashboard"):
+        next_page = "/login"
+
+    return render_template_string(STYLE + """
+    <main style="min-height:80vh;padding:45px 18px;background:#0c0319;display:flex;align-items:center;justify-content:center">
+      <div style="max-width:430px;width:100%;padding:32px 24px;text-align:center;background:linear-gradient(145deg,#1e093b,#0f0420);border:1px solid #8244d4;border-radius:22px">
+        <div style="font-size:45px">📢</div>
+        <h1 style="color:#c39aff">Join Our Telegram Community</h1>
+        <p style="color:#d4c2ed;line-height:1.8">Join for more information and updates from APEX INVEST.</p>
+        <a href="https://t.me/+7K21DYzXlkoxYmJk" target="_blank" rel="noopener noreferrer"
+           style="display:block;padding:16px;margin:25px 0;background:linear-gradient(100deg,#6e23d9,#bb8bff);border-radius:30px;color:#170531;text-decoration:none;font-weight:900">
+           JOIN TELEGRAM →
+        </a>
+        <a href="{{ next_page }}"
+           style="display:block;padding:14px;color:#c39aff;text-decoration:none;font-weight:bold">
+           CONTINUE →
+        </a>
+      </div>
+    </main>
+    """, next_page=next_page)
+
 @app.route("/login", methods=["GET","POST"])
 def login():
     if request.method == "POST":
@@ -948,7 +974,8 @@ def login():
 
             session["user_id"] = user["id"]
             session["username"] = user["username"]
-            return redirect("/dashboard")
+            session["telegram_next"] = "/dashboard"
+            return redirect("/telegram-update")
 
         flash("Incorrect username, email or password.")
 
