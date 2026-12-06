@@ -911,7 +911,7 @@ def register():
           <input name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
 
           <label>Referral Code (optional)</label>
-          <input name="referral_code" value="{{ (request.args.get('ref') or session.get('pending_referral_code', ''))|e }}" placeholder="Enter your friend's referral code" autocomplete="off">
+          <input name="referral_code" value="{{ (request.args.get('ref') or session.get('pending_referral_code', ''))|e }}" placeholder="Enter your friend's referral code" autocomplete="off" {% if request.args.get('ref') or session.get('pending_referral_code') %}readonly{% endif %}>
 
           <button class="auth-submit" type="submit">CREATE MY ACCOUNT →</button>
         </form>
