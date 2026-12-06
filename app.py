@@ -716,6 +716,81 @@ def home():
         </div>
       </section>
 
+
+      <section class="demo-activity" style="max-width:950px;margin:35px auto;padding:22px 16px;background:#130725;border:1px solid #7040a5;border-radius:18px;overflow:hidden">
+        <div style="text-align:center;margin-bottom:20px">
+          <h2 style="color:#c39aff;margin:0 0 8px">Recent Platform Activity</h2>
+          <span style="font-size:11px;font-weight:bold;color:#ffcf70;letter-spacing:2px">DEMO ACTIVITY · SIMULATED ENTRIES</span>
+          <p style="color:#bda9d5;font-size:13px">Illustrative deposit and withdrawal activity.</p>
+        </div>
+        <div id="apex-demo-feed" style="height:330px;overflow:hidden;position:relative">
+          <div id="apex-demo-list"></div>
+        </div>
+      </section>
+
+      <style>
+        .apex-demo-row {
+          display:flex;justify-content:space-between;align-items:center;
+          gap:10px;padding:13px;margin-bottom:9px;
+          background:#211039;border:1px solid #382052;border-radius:11px;
+          color:#eee;font-size:13px;
+        }
+        .apex-demo-row small {display:block;color:#aa96c5;margin-top:5px}
+        .apex-demo-row .demo-positive {color:#54e6a0;font-weight:bold}
+        .apex-demo-row .demo-negative {color:#ff9b9b;font-weight:bold}
+        @media(max-width:480px) {
+          .apex-demo-row {font-size:11px;padding:11px}
+        }
+      </style>
+
+      <script>
+      (() => {
+        const firstNamesNG = ["Chinedu","Adebayo","Ngozi","Chiamaka","Oluwaseun","Ibrahim","Blessing","Emeka","Fatima","Tunde","Adaeze","Musa","Kelechi","Esther","Samuel","Amaka","Daniel","Zainab","Obinna","Mary"];
+        const lastNamesNG = ["Okafor","Adeyemi","Eze","Bello","Nwosu","Ibrahim","Olawale","Okoro","Musa","Balogun","Onyeka","Abubakar","Akinyemi","Uche","Mohammed"];
+        const firstNamesCM = ["Arielle","Nadia","Junior","Brenda","Patrick","Carine","Samuel","Estelle","Emmanuel","Sandrine","Christian","Mireille","Kevin","Grace","Franck","Solange","David","Clarisse","Marc","Ange"];
+        const lastNamesCM = ["Njoya","Mbarga","Ngono","Tchoumi","Kamga","Fotso","Manga","Fouda","Mbianda","Nana","Atangana","Talla","Mekongo","Biloa","Djoumessi"];
+        const activities = ["Deposit successful","Withdrawal successful"];
+        const list = document.getElementById("apex-demo-list");
+        if (!list) return;
+
+        let entries = "";
+        for (let i = 0; i < 1000; i++) {
+          const cameroon = Math.random() < 0.5;
+          const first = cameroon ? firstNamesCM : firstNamesNG;
+          const last = cameroon ? lastNamesCM : lastNamesNG;
+          const name = first[Math.floor(Math.random()*first.length)] + " " +
+                       last[Math.floor(Math.random()*last.length)];
+          const deposit = Math.random() < 0.55;
+          const amount = cameroon
+            ? [4500,5000,7500,10000,15000,20000,25000,30000][Math.floor(Math.random()*8)]
+            : [3000,5000,7500,10000,15000,20000,25000,50000][Math.floor(Math.random()*8)];
+          const currency = cameroon ? "FCFA " : "₦";
+          const type = deposit ? activities[0] : activities[1];
+          const ago = Math.floor(Math.random()*59)+1;
+          const safeName = name.replace(/[&<>"']/g, "");
+
+          entries += `<div class="apex-demo-row">
+            <div><strong>${safeName}</strong><small>${cameroon ? "Cameroon" : "Nigeria"} · ${type}</small></div>
+            <div style="text-align:right">
+              <span class="${deposit ? "demo-positive" : "demo-negative"}">${currency}${amount.toLocaleString()}</span>
+              <small>${ago} minutes ago</small>
+            </div>
+          </div>`;
+        }
+
+        list.innerHTML = entries;
+        let position = 0;
+        function scrollFeed() {
+          position += 0.5;
+          if (position >= list.scrollHeight / 2) position = 0;
+          list.style.transform = `translateY(-${position}px)`;
+          requestAnimationFrame(scrollFeed);
+        }
+        list.innerHTML += entries;
+        requestAnimationFrame(scrollFeed);
+      })();
+      </script>
+
       <div class="trust-strip">
         <div class="trust-item"><strong>01</strong><span>Simple Registration</span></div>
         <div class="trust-item"><strong>02</strong><span>Account Monitoring</span></div>
@@ -846,10 +921,9 @@ def register():
 
             con.commit()
             session.pop("pending_referral_code", None)
-            session["telegram_next"] = "/login"
             flash("Account created successfully. Your referral code is " +
                   referral_code_new + ". Please login.")
-            return redirect("/telegram-update")
+            return redirect("/login")
 
         except psycopg2.IntegrityError:
             con.rollback()
@@ -974,8 +1048,8 @@ def login():
 
             session["user_id"] = user["id"]
             session["username"] = user["username"]
-            session["telegram_next"] = "/dashboard"
-            return redirect("/telegram-update")
+            session["show_telegram_popup"] = True
+            return redirect("/dashboard")
 
         flash("Incorrect username, email or password.")
 
@@ -1411,7 +1485,19 @@ def dashboard():
         <a class="dash-logout" href="/logout">LOGOUT ↗</a>
       </div>
 
-      <h1 class="dash-welcome">Welcome, {{user.username}} 👋</h1>
+      
+{% if show_telegram_popup %}
+<div id="telegramPopup" style="position:fixed;inset:0;background:#05000ddd;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px">
+ <div style="max-width:420px;width:100%;padding:30px 22px;text-align:center;background:linear-gradient(145deg,#26094b,#100321);border:1px solid #a66aff;border-radius:22px">
+  <div style="font-size:44px">📢</div>
+  <h2 style="color:#c39aff">Join Our Telegram Community</h2>
+  <p style="color:#e0d1f5;line-height:1.7">Join for more information and updates from APEX INVEST.</p>
+  <a href="https://t.me/+7K21DYzXlkoxYmJk" target="_blank" rel="noopener noreferrer" style="display:block;padding:15px;margin:22px 0;background:linear-gradient(100deg,#6e23d9,#bb8bff);border-radius:30px;color:#170531;text-decoration:none;font-weight:900">JOIN TELEGRAM →</a>
+  <button type="button" onclick="document.getElementById('telegramPopup').remove()" style="width:100%;padding:15px;border:1px solid #a66aff;border-radius:30px;background:#32105b;color:white;font-weight:900;font-size:16px">OKAY</button>
+ </div>
+</div>
+{% endif %}
+<h1 class="dash-welcome">Welcome, {{user.username}} 👋</h1>
 
       <div class="balance-card">
         <div class="balance-label">YOUR AVAILABLE BALANCE</div>
@@ -1459,7 +1545,7 @@ def dashboard():
       </div>
 
     </main>
-    """, user=user, currency=currency)
+    """, user=user, currency=currency, show_telegram_popup=session.pop("show_telegram_popup", False))
 
 
 
