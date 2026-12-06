@@ -720,7 +720,7 @@ def home():
       
 <section id="apex-live-activity" style="max-width:1000px;margin:35px auto;padding:25px 16px;background:#10051f;border:1px solid #7040a5;border-radius:20px">
 <h2 style="text-align:center;color:#c39aff">Deposit &amp; Withdrawal Activity</h2>
-<p style="text-align:center;color:#ffcf70;font-size:11px">DEMO — SIMULATED TRANSACTIONS</p>
+<p style="text-align:center;color:#ffcf70;font-size:11px"></p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div><h3 style="color:#42e6a4;text-align:center">↑ Deposits</h3><div id="apex-deposit-feed" style="height:390px;overflow:hidden"></div></div>
 <div><h3 style="color:#ff8c9c;text-align:center">↓ Withdrawals</h3><div id="apex-withdraw-feed" style="height:390px;overflow:hidden"></div></div>
@@ -750,7 +750,7 @@ const person=people[Math.floor(Math.random()*people.length)];
 const amount=amounts[Math.floor(Math.random()*amounts.length)];
 const el=document.createElement("div");
 el.className="apex-row";
-el.innerHTML="<strong>"+person[0]+"</strong><small>"+person[1]+" · Demo "+type+"</small><b style='color:"+(type==="Deposit"?"#42e6a4":"#ff8c9c")+"'>"+person[2]+amount.toLocaleString()+"</b>";
+el.innerHTML="<strong>"+person[0]+"</strong><small>"+person[1]+" · "+type+"</small><b style='color:"+(type==="Deposit"?"#42e6a4":"#ff8c9c")+"'>"+person[2]+amount.toLocaleString()+"</b>";
 return el;
 }
 function start(id,type){
