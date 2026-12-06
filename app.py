@@ -727,7 +727,7 @@ def home():
 
     
       <div class="withdrawal-notice">
-          MINIMUM WITHDRAWAL: ₦1,500
+          MINIMUM WITHDRAWAL: ₦1,500 (Nigeria) | 1,500 FCFA (Cameroon)
         </div>
 </main>
 
